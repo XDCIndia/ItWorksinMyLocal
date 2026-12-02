@@ -9,6 +9,7 @@
 # Usage:
 #   ./gen-genesis.sh
 #   ./gen-genesis.sh --chainid 12345 --signers 0xAAAA...,0xBBBB... --owner 0xCCCC...
+#   ./gen-genesis.sh --chainid 5151 --forks genesis/hegota-forks.json --out genesis/genesis-5151-hegota.json  # Hegotá testnet
 #
 # Flags:
 #   --network NAME            puppeth network name (default localdpos)
