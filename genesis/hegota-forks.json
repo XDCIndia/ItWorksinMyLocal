@@ -1,0 +1,23 @@
+{
+  "_comment": "Hegotá fork ladder for XDC test networks (chain ID 5151/5152). gen-genesis.sh --forks overlays these config keys onto a freshly generated genesis. Block heights are compressed for test networks (--forks-div N divides every height > 4). XDPoS/chainId are deliberately not part of the overlay.",
+  "gasLimit": "0x47b760",
+  "config": {
+    "homesteadBlock": 1,
+    "eip150Block": 2,
+    "eip155Block": 3,
+    "eip158Block": 3,
+    "byzantiumBlock": 4,
+    "constantinopleBlock": 4,
+    "petersburgBlock": 4,
+    "istanbulBlock": 4,
+    "berlinBlock": 4,
+    "londonBlock": 4,
+    "eip1559Block": 4,
+    "cancunBlock": 4,
+    "pragueBlock": 100,
+    "osakaBlock": 200,
+    "bogotaBlock": 300,
+    "frameTxBlock": 300,
+    "amsterdamBlock": 400
+  }
+}
