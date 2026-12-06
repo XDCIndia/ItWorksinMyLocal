@@ -1,0 +1,135 @@
+{
+  "testName": "eip7623_calldata_vectors",
+  "eip": 7623,
+  "description": "Increase Calldata Cost test vectors",
+  "specRef": "EIP-7623 Increase Calldata Cost (Pectra/Bogotá)",
+  "testSource": "EIP-8131 unified floor tests",
+  "constants": {
+    "TX_DATA_TOKEN_STANDARD": 4,
+    "TX_DATA_TOKEN_FLOOR": 16
+  },
+  "vectors": [
+    {
+      "name": "zero_byte_calldata_100",
+      "description": "100 zero bytes",
+      "input": {
+        "data": "0x" + "00".repeat(100)
+      },
+      "expected": {
+        "calldataGas": 400,
+        "calldataTokens": 100,
+        "zeroBytes": 100,
+        "nonZeroBytes": 0
+      }
+    },
+    {
+      "name": "zero_byte_calldata_1000",
+      "description": "1000 zero bytes",
+      "input": {
+        "data": "0x" + "00".repeat(1000)
+      },
+      "expected": {
+        "calldataGas": 4000,
+        "calldataTokens": 1000,
+        "zeroBytes": 1000,
+        "nonZeroBytes": 0
+      }
+    },
+    {
+      "name": "zero_byte_calldata_10000",
+      "description": "10000 zero bytes",
+      "input": {
+        "data": "0x" + "00".repeat(10000)
+      },
+      "expected": {
+        "calldataGas": 40000,
+        "calldataTokens": 10000,
+        "zeroBytes": 10000,
+        "nonZeroBytes": 0
+      }
+    },
+    {
+      "name": "non_zero_byte_calldata_100",
+      "description": "100 non-zero bytes",
+      "input": {
+        "data": "0x" + "ff".repeat(100)
+      },
+      "expected": {
+        "calldataGas": 1600,
+        "calldataTokens": 1600,
+        "zeroBytes": 0,
+        "nonZeroBytes": 100
+      }
+    },
+    {
+      "name": "non_zero_byte_calldata_1000",
+      "description": "1000 non-zero bytes",
+      "input": {
+        "data": "0x" + "ff".repeat(1000)
+      },
+      "expected": {
+        "calldataGas": 16000,
+        "calldataTokens": 16000,
+        "zeroBytes": 0,
+        "nonZeroBytes": 1000
+      }
+    },
+    {
+      "name": "mixed_calldata_500_each",
+      "description": "500 zero + 500 non-zero bytes",
+      "input": {
+        "data": "0x" + "00".repeat(500) + "ff".repeat(500)
+      },
+      "expected": {
+        "calldataGas": 10000,
+        "calldataTokens": 10000,
+        "zeroBytes": 500,
+        "nonZeroBytes": 500
+      }
+    },
+    {
+      "name": "empty_calldata",
+      "description": "Empty calldata",
+      "input": {
+        "data": "0x"
+      },
+      "expected": {
+        "calldataGas": 0,
+        "calldataTokens": 0,
+        "zeroBytes": 0,
+        "nonZeroBytes": 0
+      }
+    }
+  ],
+  "floorInteraction": {
+    "description": "EIP-7623 calldata cost contributes to EIP-8131 unified floor",
+    "examples": [
+      {
+        "name": "small_transfer_with_calldata",
+        "input": {
+          "type": "0x2",
+          "value": "0xde0b6b3a7640000",
+          "data": "0x" + "ff".repeat(100)
+        },
+        "expected": {
+          "baseFloor": 21000,
+          "calldataFloor": 1600,
+          "totalFloor": 22600,
+          "gasUsed": "max(execution, 22600)"
+        }
+      },
+      {
+        "name": "large_calldata_transaction",
+        "input": {
+          "type": "0x2",
+          "value": "0x0",
+          "data": "0x" + "ff".repeat(5000)
+        },
+        "expected": {
+          "calldataFloor": 80000,
+          "gasUsed": "max(execution, 80000)"
+        }
+      }
+    ]
+  }
+}

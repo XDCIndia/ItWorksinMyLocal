@@ -1,0 +1,66 @@
+{
+  "testName": "frame_tx_paymaster_sponsored",
+  "eip": 8141,
+  "description": "Sponsored FrameTx with APPROVE_PAYMENT flag",
+  "specRef": "EIP-8141 Paymaster Flow",
+  "testSource": "TestFramePaymasterSettlement, TestFramePoolSponsoredZeroBalanceSenderAdmitted",
+  "input": {
+    "type": "0x06",
+    "chainId": "0x539",
+    "nonce": "0x0",
+    "maxFeePerGas": "0x3b9aca00",
+    "maxPriorityFeePerGas": "0x3b9aca00",
+    "gasLimit": "0x5208",
+    "frames": [
+      {
+        "mode": "VERIFY",
+        "flags": "0x2",
+        "limits": {
+          "executionGas": "0x186a0",
+          "stateGas": "0x493e0"
+        }
+      },
+      {
+        "mode": "APPROVE",
+        "flags": "0x3",
+        "target": "0x1234567890123456789012345678901234567890",
+        "limits": {
+          "executionGas": "0x186a0",
+          "stateGas": "0x493e0"
+        }
+      },
+      {
+        "mode": "DEFAULT",
+        "flags": "0x0",
+        "target": "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+        "limits": {
+          "executionGas": "0xf4240",
+          "stateGas": "0x2dc6c0"
+        }
+      }
+    ],
+    "signatures": [
+      {
+        "scheme": "secp256k1",
+        "signature": "0x..."
+      }
+    ]
+  },
+  "expected": {
+    "acceptance": true,
+    "feePayer": "0x1234567890123456789012345678901234567890",
+    "receipt": {
+      "status": "0x1",
+      "effectiveGasPrice": "calculated_from_paymaster_balance"
+    }
+  },
+  "failureConditions": [
+    "Paymaster insufficient balance",
+    "Paymaster verification fails",
+    "Invalid APPROVE_PAYMENT flag usage"
+  ],
+  "gasConstants": {
+    "TX_FRAME_INTRINSIC": "12000",
+    "TX_PER_FRAME": "475"
+  }
+}

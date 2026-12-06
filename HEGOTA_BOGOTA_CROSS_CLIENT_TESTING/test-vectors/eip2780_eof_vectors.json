@@ -1,0 +1,111 @@
+{
+  "testName": "eip2780_eof_delegation_vectors",
+  "eip": 2780,
+  "description": "EOF delegation and authorization test vectors",
+  "specRef": "EIP-2780 EOF / Resource-Based Intrinsic Gas",
+  "testSource": "TestEIP2780Intrinsic, TestEIP2780DelegationWarmth, TestEIP2780DelegationTargetPrewarmed",
+  "vectors": [
+    {
+      "name": "delegation_intrinsic_gas",
+      "description": "EOA delegation intrinsic gas calculation",
+      "input": {
+        "type": "0x4",
+        "authorizationList": [
+          {
+            "chainId": "0x0",
+            "address": "0x1234567890123456789012345678901234567890",
+            "nonce": "0x0",
+            "signature": "0x..."
+          }
+        ],
+        "gasLimit": "0x100000",
+        "maxFeePerGas": "0x3b9aca00"
+      },
+      "expected": {
+        "intrinsicGas": "base + AUTH_BASE + EXECUTION_PER_AUTH_BASE_COST",
+        "recipientWarmed": true,
+        "acceptance": true
+      }
+    },
+    {
+      "name": "delegation_target_prewarmed",
+      "description": "Delegation target account is pre-warmed",
+      "input": {
+        "delegation": "valid_authorization",
+        "target": "0x1234567890123456789012345678901234567890",
+        "preState": {
+          "targetCode": "0x608060405234801561001057600080fd5b5060..."
+        }
+      },
+      "expected": {
+        "targetAccess": "warm",
+        "coldAccessCost": "avoided",
+        "acceptance": true
+      }
+    },
+    {
+      "name": "self_transfer_delegated",
+      "description": "Self transfer with delegation",
+      "input": {
+        "type": "0x4",
+        "to": "0x1234567890123456789012345678901234567890",
+        "value": "0xde0b6b3a7640000",
+        "authorizationList": [
+          {
+            "chainId": "0x0",
+            "address": "0x1234567890123456789012345678901234567890",
+            "nonce": "0x0",
+            "signature": "0x..."
+          }
+        ]
+      },
+      "expected": {
+        "acceptance": true,
+        "intrinsicGas": "calculated_with_delegation",
+        "recipientWarmed": true
+      }
+    },
+    {
+      "name": "delegation_warmth",
+      "description": "Delegated recipient warmth behavior",
+      "input": {
+        "delegation": "valid_authorization",
+        "target": "0x1234567890123456789012345678901234567890",
+        "scenarios": [
+          "precompile_target",
+          "coinbase_target"
+        ]
+      },
+      "expected": {
+        "targetWarmed": true,
+        "accessCost": "warm"
+      }
+    },
+    {
+      "name": "runtime_oog_reverts_delegations",
+      "description": "Runtime OOG reverts delegation installation",
+      "input": {
+        "delegation": "valid_authorization",
+        "gasLimit": "insufficient_for_execution"
+      },
+      "expected": {
+        "reverted": true,
+        "delegationNotInstalled": true,
+        "stateUnchanged": true
+      }
+    }
+  ],
+  "failureVectors": [
+    {
+      "name": "insufficient_gas_for_call_charge",
+      "description": "Insufficient gas for delegation call charge",
+      "input": {
+        "gasLimit": "too_low"
+      },
+      "expected": {
+        "rejected": true,
+        "error": "insufficient gas for call charge"
+      }
+    }
+  ]
+}

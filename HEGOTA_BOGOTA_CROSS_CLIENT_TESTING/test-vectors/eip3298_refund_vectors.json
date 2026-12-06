@@ -1,0 +1,163 @@
+{
+  "testName": "eip3298_refund_vectors",
+  "eip": 3298,
+  "description": "Remove Storage-Clear Refund test vectors",
+  "specRef": "EIP-3298 Removal of Refunds",
+  "testSource": "TestEIP3298RefundCapRemoved, TestEIP3298RefundCapUnchangedBelowCap, TestEIP3298RefundClampRetained, TestEIP3298D4FrameSettlementBogotaZeroRefund",
+  "vectors": [
+    {
+      "name": "sstore_clear_no_refund",
+      "description": "Clearing storage slot generates no refund",
+      "input": {
+        "preState": {
+          "storage": {
+            "0x0": "0x1"
+          }
+        },
+        "operation": "SSTORE 0x0 0x0",
+        "gasBefore": 100000
+      },
+      "expected": {
+        "refundGenerated": 0,
+        "gasCharged": "STORAGE_WRITE + COLD_STORAGE_ACCESS",
+        "gasRemaining": "gasBefore - (STORAGE_WRITE + COLD_STORAGE_ACCESS)",
+        "storageAfter": {
+          "0x0": "0x0"
+        }
+      }
+    },
+    {
+      "name": "sstore_set_nonzero",
+      "description": "Setting storage to non-zero",
+      "input": {
+        "preState": {
+          "storage": {
+            "0x0": "0x0"
+          }
+        },
+        "operation": "SSTORE 0x0 0x1",
+        "gasBefore": 100000
+      },
+      "expected": {
+        "refundGenerated": 0,
+        "gasCharged": "STORAGE_WRITE + COLD_STORAGE_ACCESS",
+        "storageAfter": {
+          "0x0": "0x1"
+        }
+      }
+    },
+    {
+      "name": "sstore_update_nonzero",
+      "description": "Updating non-zero storage to different non-zero",
+      "input": {
+        "preState": {
+          "storage": {
+            "0x0": "0x1"
+          }
+        },
+        "operation": "SSTORE 0x0 0x2",
+        "gasBefore": 100000
+      },
+      "expected": {
+        "refundGenerated": 0,
+        "gasCharged": "STORAGE_WRITE + WARM_STORAGE_ACCESS",
+        "storageAfter": {
+          "0x0": "0x2"
+        }
+      }
+    },
+    {
+      "name": "full_refund_counter_returned",
+      "description": "Refund counter returned in full (no 1/5 cap)",
+      "input": {
+        "refundCounter": 10000,
+        "gasUsedBeforeRefund": 50000
+      },
+      "expected": {
+        "refundApplied": 10000,
+        "note": "Full counter returned, not gasUsed/5 = 10000",
+        "clamp": "min(refund, gasUsedBeforeRefund)"
+      }
+    },
+    {
+      "name": "refund_counter_below_cap",
+      "description": "Refund counter below old cap unchanged",
+      "input": {
+        "refundCounter": 1000,
+        "gasUsedBeforeRefund": 10000
+      },
+      "expected": {
+        "refundApplied": 1000,
+        "note": "Below old 1/5 cap, same in both worlds"
+      }
+    },
+    {
+      "name": "refund_clamp_retained",
+      "description": "Defensive clamp: refund <= gasUsedBeforeRefund",
+      "input": {
+        "refundCounter": 10000,
+        "gasUsedBeforeRefund": 5000
+      },
+      "expected": {
+        "refundApplied": 5000,
+        "note": "Clamped to gas used"
+      }
+    },
+    {
+      "name": "frame_settlement_bogota_zero_refund",
+      "description": "Frame settlement under Bogotá uses zero refund",
+      "input": {
+        "frameMode": "DEFAULT",
+        "execution": "SSTORE clear + SELFDESTRUCT",
+        "preState": {
+          "storage": {
+            "0x0": "0x1"
+          },
+          "balance": "1 wei"
+        }
+      },
+      "expected": {
+        "refundCounter": 0,
+        "settlementRefund": 0,
+        "note": "Bogotá: all VM-level grants struck, counter=0"
+      }
+    },
+    {
+      "name": "frame_settlement_pre_bogota_cap_retained",
+      "description": "Pre-Bogotá frame settlement retains 1/5 cap (control)",
+      "input": {
+        "frameMode": "DEFAULT",
+        "execution": "SSTORE clear + SELFDESTRUCT",
+        "preState": {
+          "storage": {
+            "0x0": "0x1"
+          },
+          "balance": "1 wei"
+        },
+        "fork": "pre-Bogotá"
+      },
+      "expected": {
+        "refundCounter": "positive",
+        "settlementRefund": "min(gasUsed/5, counter)",
+        "note": "Pre-Bogotá: 1/5 cap retained"
+      }
+    }
+  ],
+  "failureVectors": [
+    {
+      "name": "multiple_storage_clears",
+      "description": "Multiple storage clears in one transaction",
+      "input": {
+        "operations": [
+          "SSTORE 0x0 0x0",
+          "SSTORE 0x1 0x0",
+          "SSTORE 0x2 0x0"
+        ]
+      },
+      "expected": {
+        "totalRefund": 0,
+        "eachClearGenerates": 0
+      }
+    }
+  ]
+}

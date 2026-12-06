@@ -1,0 +1,142 @@
+{
+  "testName": "eip7709_blockhash_vectors",
+  "eip": 7709,
+  "description": "BLOCKHASH from Storage (EIP-2935) test vectors",
+  "specRef": "EIP-2935 Historical Block Hashes from State",
+  "testSource": "TestEIP7709ProcessParentBlockHashUnderBogota, TestEIP7709WindowBoundaries, TestEIP7709RingWraparound",
+  "constants": {
+    "HISTORY_STORAGE_ADDRESS": "0x0000F90827F1C53A10CB7A02335B175320002935",
+    "HISTORY_SERVE_WINDOW": 8191,
+    "BLOCKHASH_OLD_WINDOW": 256,
+    "BLOCKHASH_OPCODE_GAS": 20
+  },
+  "vectors": [
+    {
+      "name": "historical_blockhash_100",
+      "description": "BLOCKHASH opcode retrieves hash from history storage beyond 256 blocks",
+      "input": {
+        "blockNumber": "current - 100",
+        "opcode": "BLOCKHASH (0x40)"
+      },
+      "expected": {
+        "result": "historical_block_hash_from_storage",
+        "source": "HISTORY_STORAGE_ADDRESS system contract",
+        "gasCost": 20
+      }
+    },
+    {
+      "name": "historical_blockhash_1000",
+      "description": "BLOCKHASH for block 1000 blocks back",
+      "input": {
+        "blockNumber": "current - 1000",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "historical_block_hash_from_storage",
+        "source": "HISTORY_STORAGE_ADDRESS system contract",
+        "gasCost": 20
+      }
+    },
+    {
+      "name": "window_boundary_parent",
+      "description": "Parent block hash (1 block back)",
+      "input": {
+        "blockNumber": "current - 1",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "parent_block_hash",
+        "source": "immediate_history",
+        "gasCost": 20
+      }
+    },
+    {
+      "name": "window_boundary_8191",
+      "description": "Block hash at serve window boundary (8191 blocks back)",
+      "input": {
+        "blockNumber": "current - 8191",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "boundary_block_hash_or_zero",
+        "note": "At serve window edge, may be zero if not yet stored",
+        "gasCost": 20
+      }
+    },
+    {
+      "name": "below_window",
+      "description": "Block hash below serve window (8192+ blocks back)",
+      "input": {
+        "blockNumber": "current - 8192",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "note": "Beyond serve window, returns zero",
+        "gasCost": 20
+      }
+    },
+    {
+      "name": "current_block",
+      "description": "Current block hash (should return zero)",
+      "input": {
+        "blockNumber": "current",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "note": "Current block not yet finalized",
+        "gasCost": 20
+      }
+    },
+    {
+      "name": "future_block",
+      "description": "Future block number (should return zero)",
+      "input": {
+        "blockNumber": "current + 1",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "note": "Future block not yet exist",
+        "gasCost": 20
+      }
+    }
+  ],
+  "failureVectors": [
+    {
+      "name": "overflow_argument",
+      "description": "Block number overflow (uint256 max)",
+      "input": {
+        "blockNumber": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "opcode": "BLOCKHASH"
+      },
+      "expected": {
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "note": "Overflow treated as future block"
+      }
+    }
+  ],
+  "additionalTests": [
+    {
+      "name": "ring_wraparound",
+      "description": "Ring buffer wraparound behavior",
+      "testSource": "TestEIP7709RingWraparound"
+    },
+    {
+      "name": "sload_gas_and_warming",
+      "description": "SLOAD gas and warming for history storage",
+      "testSource": "TestEIP7709SloadGasAndWarming"
+    },
+    {
+      "name": "frame_tx_inherits",
+      "description": "FrameTx inherits BLOCKHASH behavior",
+      "testSource": "TestEIP7709FrameTxInherits"
+    },
+    {
+      "name": "pre_bogota_unchanged",
+      "description": "Pre-Bogotá behavior unchanged",
+      "testSource": "TestEIP7709PreBogotaUnchanged"
+    }
+  ]
+}

@@ -1,0 +1,982 @@
+=== RUN   TestEIP2780Intrinsic
+=== RUN   TestEIP2780Intrinsic/self-transfer
+=== RUN   TestEIP2780Intrinsic/self-transfer/zero-value
+=== RUN   TestEIP2780Intrinsic/zero-value_call
+=== RUN   TestEIP2780Intrinsic/value_transfer_to_existing_EOA
+=== RUN   TestEIP2780Intrinsic/contract_creation,_value_=_0
+=== RUN   TestEIP2780Intrinsic/contract_creation,_value_>_0
+=== RUN   TestEIP2780Intrinsic/value_transfer_with_authorizations
+--- PASS: TestEIP2780Intrinsic (0.00s)
+    --- PASS: TestEIP2780Intrinsic/self-transfer (0.00s)
+    --- PASS: TestEIP2780Intrinsic/self-transfer/zero-value (0.00s)
+    --- PASS: TestEIP2780Intrinsic/zero-value_call (0.00s)
+    --- PASS: TestEIP2780Intrinsic/value_transfer_to_existing_EOA (0.00s)
+    --- PASS: TestEIP2780Intrinsic/contract_creation,_value_=_0 (0.00s)
+    --- PASS: TestEIP2780Intrinsic/contract_creation,_value_>_0 (0.00s)
+    --- PASS: TestEIP2780Intrinsic/value_transfer_with_authorizations (0.00s)
+=== RUN   TestEIP2780Boundary
+=== RUN   TestEIP2780Boundary/call
+=== RUN   TestEIP2780Boundary/value
+=== RUN   TestEIP2780Boundary/create
+=== RUN   TestEIP2780Boundary/auth
+--- PASS: TestEIP2780Boundary (0.01s)
+    --- PASS: TestEIP2780Boundary/call (0.00s)
+    --- PASS: TestEIP2780Boundary/value (0.00s)
+    --- PASS: TestEIP2780Boundary/create (0.00s)
+    --- PASS: TestEIP2780Boundary/auth (0.00s)
+=== RUN   TestEIP2780Gas
+=== RUN   TestEIP2780Gas/self-transfer
+=== RUN   TestEIP2780Gas/zero-value/eoa
+=== RUN   TestEIP2780Gas/zero-value/contract
+=== RUN   TestEIP2780Gas/value/eoa
+=== RUN   TestEIP2780Gas/value/contract
+=== RUN   TestEIP2780Gas/zero-value/delegated
+=== RUN   TestEIP2780Gas/value/delegated
+=== RUN   TestEIP2780Gas/value/new-account
+=== RUN   TestEIP2780Gas/create/zero-value
+=== RUN   TestEIP2780Gas/create/value
+--- PASS: TestEIP2780Gas (0.00s)
+    --- PASS: TestEIP2780Gas/self-transfer (0.00s)
+    --- PASS: TestEIP2780Gas/zero-value/eoa (0.00s)
+    --- PASS: TestEIP2780Gas/zero-value/contract (0.00s)
+    --- PASS: TestEIP2780Gas/value/eoa (0.00s)
+    --- PASS: TestEIP2780Gas/value/contract (0.00s)
+    --- PASS: TestEIP2780Gas/zero-value/delegated (0.00s)
+    --- PASS: TestEIP2780Gas/value/delegated (0.00s)
+    --- PASS: TestEIP2780Gas/value/new-account (0.00s)
+    --- PASS: TestEIP2780Gas/create/zero-value (0.00s)
+    --- PASS: TestEIP2780Gas/create/value (0.00s)
+=== RUN   TestEIP2780WarmRecipientStillChargedCold
+--- PASS: TestEIP2780WarmRecipientStillChargedCold (0.00s)
+=== RUN   TestEIP2780DelegatedWarmTarget
+--- PASS: TestEIP2780DelegatedWarmTarget (0.00s)
+=== RUN   TestEIP2780RuntimeOOGRevertsDelegations
+=== RUN   TestEIP2780RuntimeOOGRevertsDelegations/no-reservoir
+=== RUN   TestEIP2780RuntimeOOGRevertsDelegations/with-reservoir
+--- PASS: TestEIP2780RuntimeOOGRevertsDelegations (0.02s)
+    --- PASS: TestEIP2780RuntimeOOGRevertsDelegations/no-reservoir (0.00s)
+    --- PASS: TestEIP2780RuntimeOOGRevertsDelegations/with-reservoir (0.02s)
+=== RUN   TestEIP2780RecipientOOG
+=== RUN   TestEIP2780RecipientOOG/no-reservoir
+=== RUN   TestEIP2780RecipientOOG/with-reservoir
+--- PASS: TestEIP2780RecipientOOG (0.01s)
+    --- PASS: TestEIP2780RecipientOOG/no-reservoir (0.00s)
+    --- PASS: TestEIP2780RecipientOOG/with-reservoir (0.00s)
+=== RUN   TestEIP2780SelfTransferDelegated
+--- PASS: TestEIP2780SelfTransferDelegated (0.00s)
+=== RUN   TestEIP2780CreateInsufficientStateGas
+--- PASS: TestEIP2780CreateInsufficientStateGas (0.00s)
+=== RUN   TestEIP2780InsufficientGasForCallCharge
+--- PASS: TestEIP2780InsufficientGasForCallCharge (0.00s)
+=== RUN   TestEIP2780RecipientKinds
+=== RUN   TestEIP2780RecipientKinds/nonce-only
+=== RUN   TestEIP2780RecipientKinds/precompile/zero
+=== RUN   TestEIP2780RecipientKinds/precompile/value
+--- PASS: TestEIP2780RecipientKinds (0.00s)
+    --- PASS: TestEIP2780RecipientKinds/nonce-only (0.00s)
+    --- PASS: TestEIP2780RecipientKinds/precompile/zero (0.00s)
+    --- PASS: TestEIP2780RecipientKinds/precompile/value (0.00s)
+=== RUN   TestEIP2780RecipientRefill
+--- PASS: TestEIP2780RecipientRefill (0.00s)
+=== RUN   TestEIP2780Coinbase
+--- PASS: TestEIP2780Coinbase (0.00s)
+=== RUN   TestEIP2780DelegationWarmth
+=== RUN   TestEIP2780DelegationWarmth/precompile
+=== RUN   TestEIP2780DelegationWarmth/coinbase
+--- PASS: TestEIP2780DelegationWarmth (0.00s)
+    --- PASS: TestEIP2780DelegationWarmth/precompile (0.00s)
+    --- PASS: TestEIP2780DelegationWarmth/coinbase (0.00s)
+=== RUN   TestEIP2780InstallDispatch
+=== RUN   TestEIP2780InstallDispatch/sender
+=== RUN   TestEIP2780InstallDispatch/fresh-recipient
+=== RUN   TestEIP2780InstallDispatch/funded-recipient
+--- PASS: TestEIP2780InstallDispatch (0.00s)
+    --- PASS: TestEIP2780InstallDispatch/sender (0.00s)
+    --- PASS: TestEIP2780InstallDispatch/fresh-recipient (0.00s)
+    --- PASS: TestEIP2780InstallDispatch/funded-recipient (0.00s)
+=== RUN   TestEIP2780Floor
+--- PASS: TestEIP2780Floor (0.00s)
+=== RUN   TestEIP2780FirstFrameHaltPreservesPreExecution
+=== RUN   TestEIP2780FirstFrameHaltPreservesPreExecution/call/no-reservoir
+=== RUN   TestEIP2780FirstFrameHaltPreservesPreExecution/call/with-reservoir
+=== RUN   TestEIP2780FirstFrameHaltPreservesPreExecution/create/no-reservoir
+=== RUN   TestEIP2780FirstFrameHaltPreservesPreExecution/create/with-reservoir
+--- PASS: TestEIP2780FirstFrameHaltPreservesPreExecution (0.00s)
+    --- PASS: TestEIP2780FirstFrameHaltPreservesPreExecution/call/no-reservoir (0.00s)
+    --- PASS: TestEIP2780FirstFrameHaltPreservesPreExecution/call/with-reservoir (0.00s)
+    --- PASS: TestEIP2780FirstFrameHaltPreservesPreExecution/create/no-reservoir (0.00s)
+    --- PASS: TestEIP2780FirstFrameHaltPreservesPreExecution/create/with-reservoir (0.00s)
+=== RUN   TestEIP2780CreatePreExecutionOOGPreservesReservoir
+=== RUN   TestEIP2780CreatePreExecutionOOGPreservesReservoir/no-reservoir
+=== RUN   TestEIP2780CreatePreExecutionOOGPreservesReservoir/with-reservoir
+--- PASS: TestEIP2780CreatePreExecutionOOGPreservesReservoir (0.00s)
+    --- PASS: TestEIP2780CreatePreExecutionOOGPreservesReservoir/no-reservoir (0.00s)
+    --- PASS: TestEIP2780CreatePreExecutionOOGPreservesReservoir/with-reservoir (0.00s)
+=== RUN   TestEIP2780AuthorityAccountWrite
+=== RUN   TestEIP2780AuthorityAccountWrite/fresh_authority
+=== RUN   TestEIP2780AuthorityAccountWrite/existing_authority
+=== RUN   TestEIP2780AuthorityAccountWrite/authority_is_sender
+=== RUN   TestEIP2780AuthorityAccountWrite/authority_is_recipient,_zero_value
+=== RUN   TestEIP2780AuthorityAccountWrite/authority_is_recipient,_value
+=== RUN   TestEIP2780AuthorityAccountWrite/authority_is_fresh_recipient,_value
+=== RUN   TestEIP2780AuthorityAccountWrite/same_authority_twice
+=== RUN   TestEIP2780AuthorityAccountWrite/invalid_then_valid
+--- PASS: TestEIP2780AuthorityAccountWrite (0.01s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/fresh_authority (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/existing_authority (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/authority_is_sender (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/authority_is_recipient,_zero_value (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/authority_is_recipient,_value (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/authority_is_fresh_recipient,_value (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/same_authority_twice (0.00s)
+    --- PASS: TestEIP2780AuthorityAccountWrite/invalid_then_valid (0.00s)
+=== RUN   TestEIP2780DelegationTargetPrewarmed
+=== RUN   TestEIP2780DelegationTargetPrewarmed/target_is_sender
+=== RUN   TestEIP2780DelegationTargetPrewarmed/target_warmed_by_authorization
+--- PASS: TestEIP2780DelegationTargetPrewarmed (0.00s)
+    --- PASS: TestEIP2780DelegationTargetPrewarmed/target_is_sender (0.00s)
+    --- PASS: TestEIP2780DelegationTargetPrewarmed/target_warmed_by_authorization (0.00s)
+=== RUN   TestEIP3298D4FrameSettlementBogotaZeroRefund
+    eip3298_d4_test.go:147: bogota: counter=0 usedGas=418783 maxUsedGas(pre-refund)=418783 refund=0
+--- PASS: TestEIP3298D4FrameSettlementBogotaZeroRefund (0.00s)
+=== RUN   TestEIP3298D4FrameSettlementPreBogotaCapRetained
+    eip3298_d4_test.go:177: preBogota: counter=12480 usedGas=406303 maxUsedGas(pre-refund)=418783 refund=12480
+--- PASS: TestEIP3298D4FrameSettlementPreBogotaCapRetained (0.00s)
+=== RUN   TestEIP3298RefundCapRemoved
+--- PASS: TestEIP3298RefundCapRemoved (0.00s)
+=== RUN   TestEIP3298RefundCapUnchangedBelowCap
+--- PASS: TestEIP3298RefundCapUnchangedBelowCap (0.00s)
+=== RUN   TestEIP3298RefundClampRetained
+--- PASS: TestEIP3298RefundClampRetained (0.00s)
+=== RUN   TestP1EIP5920PayTransferSettlement
+--- PASS: TestP1EIP5920PayTransferSettlement (0.00s)
+=== RUN   TestP1EIP5920PayUnder8131Floor
+    eip5920_p1_test.go:146: gasUsed = 35480, want floor-bound 41480
+--- FAIL: TestP1EIP5920PayUnder8131Floor (0.00s)
+=== RUN   TestP1EIP5920PayRevertRollsBack
+--- PASS: TestP1EIP5920PayRevertRollsBack (0.00s)
+=== RUN   TestP3EIP5920x7709PayThenBlockhash
+--- PASS: TestP3EIP5920x7709PayThenBlockhash (0.00s)
+=== RUN   TestEIP7709ProcessParentBlockHashUnderBogota
+--- PASS: TestEIP7709ProcessParentBlockHashUnderBogota (0.08s)
+=== RUN   TestEIP7709PraguePathPreserved
+--- PASS: TestEIP7709PraguePathPreserved (0.05s)
+=== RUN   TestEIP7709BALRecording
+--- PASS: TestEIP7709BALRecording (0.00s)
+=== RUN   TestEIP7709FirstBogotaBlock
+--- PASS: TestEIP7709FirstBogotaBlock (0.00s)
+=== RUN   TestEIP7709SubsequentBlocks
+--- PASS: TestEIP7709SubsequentBlocks (0.02s)
+=== RUN   TestEIP7709InitializedContractPreserved
+--- PASS: TestEIP7709InitializedContractPreserved (0.00s)
+=== RUN   TestEIP7709BackfillFullWindow
+--- PASS: TestEIP7709BackfillFullWindow (0.04s)
+=== RUN   TestEIP7709ZeroHashSkipDeterminism
+--- PASS: TestEIP7709ZeroHashSkipDeterminism (0.00s)
+=== RUN   TestEIP7709ActivationAtGenesis
+--- PASS: TestEIP7709ActivationAtGenesis (0.00s)
+=== RUN   TestEIP7709BackfillBoundary8192
+--- PASS: TestEIP7709BackfillBoundary8192 (0.03s)
+=== RUN   TestEIP7709ReplayDeterminism
+--- PASS: TestEIP7709ReplayDeterminism (0.18s)
+=== RUN   TestEIP7709FuturePragueBlockSafeMode
+--- PASS: TestEIP7709FuturePragueBlockSafeMode (0.00s)
+=== RUN   TestEIP7709BackfillNoAccessListWarming
+--- PASS: TestEIP7709BackfillNoAccessListWarming (0.05s)
+=== RUN   TestEIP7709PragueForkBlockBackfillBound
+--- PASS: TestEIP7709PragueForkBlockBackfillBound (0.00s)
+=== RUN   TestCreate2StorageOnlyDestRefillOnFrameHalt
+--- PASS: TestCreate2StorageOnlyDestRefillOnFrameHalt (0.00s)
+=== RUN   TestPrechargeOOGEmitsTopFrame
+=== RUN   TestPrechargeOOGEmitsTopFrame/transfer-to-empty
+=== RUN   TestPrechargeOOGEmitsTopFrame/create
+--- PASS: TestPrechargeOOGEmitsTopFrame (0.00s)
+    --- PASS: TestPrechargeOOGEmitsTopFrame/transfer-to-empty (0.00s)
+    --- PASS: TestPrechargeOOGEmitsTopFrame/create (0.00s)
+=== RUN   TestEIP8131P1SetCodeAuthFloor
+--- PASS: TestEIP8131P1SetCodeAuthFloor (0.00s)
+=== RUN   TestEIP8131P2BlobHashFloor
+--- PASS: TestEIP8131P2BlobHashFloor (0.00s)
+=== RUN   TestEIP8131P3MixedFloor
+--- PASS: TestEIP8131P3MixedFloor (0.00s)
+=== RUN   TestEIP8131P4BareTransferBase21000
+--- PASS: TestEIP8131P4BareTransferBase21000 (0.00s)
+=== RUN   TestEIP8131N1GasLimitBelowFloorRejected
+--- PASS: TestEIP8131N1GasLimitBelowFloorRejected (0.00s)
+=== RUN   TestEIP8131N2FloorBindsAfterFullRefund
+--- PASS: TestEIP8131N2FloorBindsAfterFullRefund (0.00s)
+=== RUN   TestEIP8131N3AmsterdamAuthBlobUnpriced
+--- PASS: TestEIP8131N3AmsterdamAuthBlobUnpriced (0.00s)
+=== RUN   TestEIP8131B1AuthCountFloorDeltas
+--- PASS: TestEIP8131B1AuthCountFloorDeltas (0.00s)
+=== RUN   TestEIP8131B1BlobCountFloorDeltas
+--- PASS: TestEIP8131B1BlobCountFloorDeltas (0.00s)
+=== RUN   TestEIP8131B2FloorExecutionTie
+--- PASS: TestEIP8131B2FloorExecutionTie (0.00s)
+=== RUN   TestEIP8131B3OverflowGuards
+--- PASS: TestEIP8131B3OverflowGuards (0.00s)
+=== RUN   TestEIP8131B3OverflowAuthCount
+--- PASS: TestEIP8131B3OverflowAuthCount (0.00s)
+=== RUN   TestEIP8131B3OverflowBlobCount
+--- PASS: TestEIP8131B3OverflowBlobCount (0.00s)
+=== RUN   TestEIP8131B3OverflowMixed
+--- PASS: TestEIP8131B3OverflowMixed (0.01s)
+=== RUN   TestEIP8131B4EmptyAuthListRejected
+--- PASS: TestEIP8131B4EmptyAuthListRejected (0.00s)
+=== RUN   TestEIP8131F1GateBoundaryBothSides
+--- PASS: TestEIP8131F1GateBoundaryBothSides (0.00s)
+=== RUN   TestEIP8131F2ActivationBlockChargesFloor
+--- PASS: TestEIP8131F2ActivationBlockChargesFloor (0.00s)
+=== RUN   TestEIP8131F3PragueFormulaPreserved
+--- PASS: TestEIP8131F3PragueFormulaPreserved (0.00s)
+=== RUN   TestEIP8131EIP2780FloorAnchorSelfTransfer
+--- PASS: TestEIP8131EIP2780FloorAnchorSelfTransfer (0.00s)
+=== RUN   TestEIP8131EIP2780FloorAnchorValueTransfer
+--- PASS: TestEIP8131EIP2780FloorAnchorValueTransfer (0.00s)
+=== RUN   TestEIP8131EIP2780FloorAnchorContractCreation
+--- PASS: TestEIP8131EIP2780FloorAnchorContractCreation (0.00s)
+=== RUN   TestDay3EIP8131x8279CombinedFloorAndMeter
+--- PASS: TestDay3EIP8131x8279CombinedFloorAndMeter (0.00s)
+=== RUN   TestDay3EIP3298x8131x8279RefundFloorSettlement
+--- PASS: TestDay3EIP3298x8131x8279RefundFloorSettlement (0.00s)
+=== RUN   TestEIP8279F3FrameTxIsolationControl
+--- PASS: TestEIP8279F3FrameTxIsolationControl (0.00s)
+=== RUN   TestFrameApproveOpcodeCombinedScope
+--- PASS: TestFrameApproveOpcodeCombinedScope (0.00s)
+=== RUN   TestFrameApproveOpcodeSeparateScopes
+--- PASS: TestFrameApproveOpcodeSeparateScopes (0.00s)
+=== RUN   TestFrameApproveOpcodePaymentRequiresExecution
+--- PASS: TestFrameApproveOpcodePaymentRequiresExecution (0.00s)
+=== RUN   TestFrameApproveAndDefaultExecution
+--- PASS: TestFrameApproveAndDefaultExecution (0.00s)
+=== RUN   TestFrameSenderExecution
+--- PASS: TestFrameSenderExecution (0.00s)
+=== RUN   TestFrameSenderWithoutApproval
+--- PASS: TestFrameSenderWithoutApproval (0.00s)
+=== RUN   TestFrameVerifyFailureInvalidatesTx
+--- PASS: TestFrameVerifyFailureInvalidatesTx (0.00s)
+=== RUN   TestFrameAtomicBatchRollback
+--- PASS: TestFrameAtomicBatchRollback (0.00s)
+=== RUN   TestFrameExecutionGasExhaustion
+--- PASS: TestFrameExecutionGasExhaustion (0.00s)
+=== RUN   TestFrameStateGasExhaustion
+--- PASS: TestFrameStateGasExhaustion (0.00s)
+=== RUN   TestFrameValueInsufficientBalance
+--- PASS: TestFrameValueInsufficientBalance (0.00s)
+=== RUN   TestFrameEmptyCodeDefault
+--- PASS: TestFrameEmptyCodeDefault (0.00s)
+=== RUN   TestFrameAtomicBatchApprovalRollback
+--- PASS: TestFrameAtomicBatchApprovalRollback (0.00s)
+=== RUN   TestFramePaymentApprovalInsufficientBalance
+=== RUN   TestFramePaymentApprovalInsufficientBalance/PaymentByContractPayer
+=== RUN   TestFramePaymentApprovalInsufficientBalance/ExecutionAndPaymentBySender
+--- PASS: TestFramePaymentApprovalInsufficientBalance (0.00s)
+    --- PASS: TestFramePaymentApprovalInsufficientBalance/PaymentByContractPayer (0.00s)
+    --- PASS: TestFramePaymentApprovalInsufficientBalance/ExecutionAndPaymentBySender (0.00s)
+=== RUN   TestFrameValueRevertPrecedesAccountCreation
+--- PASS: TestFrameValueRevertPrecedesAccountCreation (0.00s)
+=== RUN   TestFrameExpirySuccess
+--- PASS: TestFrameExpirySuccess (0.00s)
+=== RUN   TestFrameExpiryEquality
+--- PASS: TestFrameExpiryEquality (0.00s)
+=== RUN   TestFrameExpiryExpired
+--- PASS: TestFrameExpiryExpired (0.00s)
+=== RUN   TestFrameExpiryMalformedData
+--- PASS: TestFrameExpiryMalformedData (0.00s)
+=== RUN   TestFrameExpiryAtomicBatchInteraction
+--- PASS: TestFrameExpiryAtomicBatchInteraction (0.00s)
+=== RUN   TestFrameExpirySkippedFrameShape
+--- PASS: TestFrameExpirySkippedFrameShape (0.00s)
+=== RUN   TestFrameExpiryDeployedCode
+--- PASS: TestFrameExpiryDeployedCode (0.01s)
+=== RUN   TestFrameTxFeeFullTipBand
+--- PASS: TestFrameTxFeeFullTipBand (0.00s)
+=== RUN   TestFrameTxFeeRoomLimitedBand
+--- PASS: TestFrameTxFeeRoomLimitedBand (0.00s)
+=== RUN   TestFrameTxFeeBelowRequiredRejected
+--- PASS: TestFrameTxFeeBelowRequiredRejected (0.00s)
+=== RUN   TestFrameTxFeeLegacyUnaffected
+--- PASS: TestFrameTxFeeLegacyUnaffected (0.00s)
+=== RUN   TestFrameFeeCapBelowBaseFeeRejected
+--- PASS: TestFrameFeeCapBelowBaseFeeRejected (0.00s)
+=== RUN   TestFramePaymasterSettlement
+--- PASS: TestFramePaymasterSettlement (0.00s)
+=== RUN   TestFramePaymasterInsufficientFunds
+--- PASS: TestFramePaymasterInsufficientFunds (0.00s)
+=== RUN   TestFrameTxBlockProcessingReceipt
+--- PASS: TestFrameTxBlockProcessingReceipt (0.00s)
+=== RUN   TestFrameTxReceiptWireRoundTrip
+--- PASS: TestFrameTxReceiptWireRoundTrip (0.00s)
+=== RUN   TestFrameTxReceiptDeriveFields
+--- PASS: TestFrameTxReceiptDeriveFields (0.00s)
+=== RUN   TestFrameTxAtomicBatchReceipt
+--- PASS: TestFrameTxAtomicBatchReceipt (0.00s)
+=== RUN   TestFrameSettlementPriorityFee
+=== RUN   TestFrameSettlementPriorityFee/RoomCapBindsAtAdmission
+=== RUN   TestFrameSettlementPriorityFee/SettlementRoomCapBinds
+=== RUN   TestFrameSettlementPriorityFee/TipCapBoundsPerGas
+--- PASS: TestFrameSettlementPriorityFee (0.00s)
+    --- PASS: TestFrameSettlementPriorityFee/RoomCapBindsAtAdmission (0.00s)
+    --- PASS: TestFrameSettlementPriorityFee/SettlementRoomCapBinds (0.00s)
+    --- PASS: TestFrameSettlementPriorityFee/TipCapBoundsPerGas (0.00s)
+=== RUN   TestFrameTransferLogSuccess
+--- PASS: TestFrameTransferLogSuccess (0.00s)
+=== RUN   TestFrameTransferLogRevertDiscarded
+--- PASS: TestFrameTransferLogRevertDiscarded (0.00s)
+=== RUN   TestFrameTransferLogAtomicBatchRollback
+--- PASS: TestFrameTransferLogAtomicBatchRollback (0.00s)
+=== RUN   TestFrameTransferLogSkippedFrame
+--- PASS: TestFrameTransferLogSkippedFrame (0.00s)
+=== RUN   TestFrameTransferLogBloom
+--- PASS: TestFrameTransferLogBloom (0.00s)
+=== RUN   TestFrameTransferLogChildCallRollback
+--- PASS: TestFrameTransferLogChildCallRollback (0.00s)
+=== RUN   TestFrameValidationSelfVerifyDefault
+--- PASS: TestFrameValidationSelfVerifyDefault (0.00s)
+=== RUN   TestFrameValidationOnlyVerifyPay
+--- PASS: TestFrameValidationOnlyVerifyPay (0.00s)
+=== RUN   TestFrameValidationBannedOpcodes
+=== RUN   TestFrameValidationBannedOpcodes/BLOCKHASH
+=== RUN   TestFrameValidationBannedOpcodes/TIMESTAMP
+=== RUN   TestFrameValidationBannedOpcodes/BALANCE
+=== RUN   TestFrameValidationBannedOpcodes/INVALID
+=== RUN   TestFrameValidationBannedOpcodes/COINBASE
+=== RUN   TestFrameValidationBannedOpcodes/GASLIMIT
+=== RUN   TestFrameValidationBannedOpcodes/SELFDESTRUCT
+=== RUN   TestFrameValidationBannedOpcodes/CREATE
+=== RUN   TestFrameValidationBannedOpcodes/NUMBER
+=== RUN   TestFrameValidationBannedOpcodes/BASEFEE
+=== RUN   TestFrameValidationBannedOpcodes/SELFBALANCE
+--- PASS: TestFrameValidationBannedOpcodes (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/BLOCKHASH (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/TIMESTAMP (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/BALANCE (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/INVALID (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/COINBASE (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/GASLIMIT (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/SELFDESTRUCT (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/CREATE (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/NUMBER (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/BASEFEE (0.00s)
+    --- PASS: TestFrameValidationBannedOpcodes/SELFBALANCE (0.00s)
+=== RUN   TestFrameValidationGasBeforeCall
+--- PASS: TestFrameValidationGasBeforeCall (0.01s)
+=== RUN   TestFrameValidationStorageWrites
+--- PASS: TestFrameValidationStorageWrites (0.00s)
+=== RUN   TestFrameValidationStorageReads
+--- PASS: TestFrameValidationStorageReads (0.00s)
+=== RUN   TestFrameValidationCallTargets
+=== RUN   TestFrameValidationCallTargets/CallNonexistent
+=== RUN   TestFrameValidationCallTargets/CallExistingEOA
+=== RUN   TestFrameValidationCallTargets/CallPrecompile
+=== RUN   TestFrameValidationCallTargets/CallSender
+=== RUN   TestFrameValidationCallTargets/CallExistingContract
+=== RUN   TestFrameValidationCallTargets/CallDelegated
+=== RUN   TestFrameValidationCallTargets/ExtcodeSizeNonexistent
+=== RUN   TestFrameValidationCallTargets/ExtcodeSizeExisting
+--- PASS: TestFrameValidationCallTargets (0.01s)
+    --- PASS: TestFrameValidationCallTargets/CallNonexistent (0.00s)
+    --- PASS: TestFrameValidationCallTargets/CallExistingEOA (0.00s)
+    --- PASS: TestFrameValidationCallTargets/CallPrecompile (0.00s)
+    --- PASS: TestFrameValidationCallTargets/CallSender (0.00s)
+    --- PASS: TestFrameValidationCallTargets/CallExistingContract (0.00s)
+    --- PASS: TestFrameValidationCallTargets/CallDelegated (0.00s)
+    --- PASS: TestFrameValidationCallTargets/ExtcodeSizeNonexistent (0.00s)
+    --- PASS: TestFrameValidationCallTargets/ExtcodeSizeExisting (0.00s)
+=== RUN   TestFrameValidationRevertAndApprove
+--- PASS: TestFrameValidationRevertAndApprove (0.00s)
+=== RUN   TestFrameValidationDeployInstall
+--- PASS: TestFrameValidationDeployInstall (0.00s)
+=== RUN   TestFrameValidationStateIsolation
+--- PASS: TestFrameValidationStateIsolation (0.00s)
+=== RUN   TestFrameValidationExpiryIntegration
+--- PASS: TestFrameValidationExpiryIntegration (0.00s)
+=== RUN   TestFrameValidationCanonicalPaymaster
+--- PASS: TestFrameValidationCanonicalPaymaster (0.00s)
+=== RUN   TestFrameValidationCanonicalPaymasterHashSpecific
+--- PASS: TestFrameValidationCanonicalPaymasterHashSpecific (0.00s)
+FAIL
+FAIL	github.com/ethereum/go-ethereum/core	0.685s
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/filtermaps	0.015s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/forkid	0.012s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/history	0.004s [no tests to run]
+?   	github.com/ethereum/go-ethereum/core/overlay	[no test files]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/rawdb	0.008s [no tests to run]
+?   	github.com/ethereum/go-ethereum/core/rawdb/ancienttest	[no test files]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/rawdb/eradb	0.016s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/state	0.008s [no tests to run]
+?   	github.com/ethereum/go-ethereum/core/state/pruner	[no test files]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/state/snapshot	0.016s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/stateless	0.022s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/tracing	0.025s [no tests to run]
+=== RUN   TestValidateTransactionFrameTxForkGate
+--- PASS: TestValidateTransactionFrameTxForkGate (0.00s)
+PASS
+ok  	github.com/ethereum/go-ethereum/core/txpool	0.021s
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/txpool/blobpool	10.092s [no tests to run]
+=== RUN   TestFrameFilterTypeForkGate
+--- PASS: TestFrameFilterTypeForkGate (0.01s)
+=== RUN   TestFrameAdmissionForkGate
+--- PASS: TestFrameAdmissionForkGate (0.00s)
+=== RUN   TestFrameAdmissionXDPoSDifficultyHeader
+--- PASS: TestFrameAdmissionXDPoSDifficultyHeader (0.00s)
+=== RUN   TestFrameReservationLifecycle
+--- PASS: TestFrameReservationLifecycle (0.00s)
+=== RUN   TestFrameReservationInsufficientFunds
+--- PASS: TestFrameReservationInsufficientFunds (0.00s)
+=== RUN   TestFrameReservationNonCanonicalCap
+--- PASS: TestFrameReservationNonCanonicalCap (0.00s)
+=== RUN   TestFrameReservationCheckReplace
+--- PASS: TestFrameReservationCheckReplace (0.00s)
+=== RUN   TestFrameReservationApplyReplacement
+--- PASS: TestFrameReservationApplyReplacement (0.00s)
+=== RUN   TestFrameTxPayerInfo
+--- PASS: TestFrameTxPayerInfo (0.00s)
+=== RUN   TestFramePoolAdmissionSelfFunded
+--- PASS: TestFramePoolAdmissionSelfFunded (0.00s)
+=== RUN   TestFramePoolGatePreserved
+--- PASS: TestFramePoolGatePreserved (0.00s)
+=== RUN   TestFramePoolCompetingReservations
+--- PASS: TestFramePoolCompetingReservations (0.01s)
+=== RUN   TestFramePoolNonCanonicalPaymasterCap
+--- PASS: TestFramePoolNonCanonicalPaymasterCap (0.00s)
+=== RUN   TestFramePoolOneFrameTxPerSender
+--- PASS: TestFramePoolOneFrameTxPerSender (0.00s)
+=== RUN   TestFramePoolReplacement
+--- PASS: TestFramePoolReplacement (0.00s)
+=== RUN   TestFramePoolReplacementPayerShift
+--- PASS: TestFramePoolReplacementPayerShift (0.00s)
+=== RUN   TestFramePoolRemovalReleases
+--- PASS: TestFramePoolRemovalReleases (0.00s)
+=== RUN   TestFramePoolReorgRelease
+--- PASS: TestFramePoolReorgRelease (0.01s)
+=== RUN   TestFramePoolEvictNearestExpiry
+--- PASS: TestFramePoolEvictNearestExpiry (0.00s)
+=== RUN   TestFramePoolEvictExpiryTiePriority
+--- PASS: TestFramePoolEvictExpiryTiePriority (0.01s)
+=== RUN   TestFramePoolEvictionLegacyOnly
+--- PASS: TestFramePoolEvictionLegacyOnly (0.00s)
+=== RUN   TestFramePoolEvictExpiredBeforePrice
+--- PASS: TestFramePoolEvictExpiredBeforePrice (0.00s)
+=== RUN   TestFrameTxPayerInfoCanonicalPaymaster
+--- PASS: TestFrameTxPayerInfoCanonicalPaymaster (0.00s)
+=== RUN   TestFramePendingWithdrawalAmount
+--- PASS: TestFramePendingWithdrawalAmount (0.00s)
+=== RUN   TestFrameReservationCanonicalPaymaster
+--- PASS: TestFrameReservationCanonicalPaymaster (0.00s)
+=== RUN   TestFramePoolCanonicalPaymaster
+--- PASS: TestFramePoolCanonicalPaymaster (0.00s)
+=== RUN   TestFramePoolCanonicalExemptionHashSpecific
+--- PASS: TestFramePoolCanonicalExemptionHashSpecific (0.00s)
+=== RUN   TestFrameSenderGuard_QueuedDoesNotBlockAdmit
+--- PASS: TestFrameSenderGuard_QueuedDoesNotBlockAdmit (0.00s)
+=== RUN   TestFrameSenderGuard_OnePendingAtPromotion
+--- PASS: TestFrameSenderGuard_OnePendingAtPromotion (0.00s)
+=== RUN   TestFrameSenderGuard_ReorgDemote
+--- PASS: TestFrameSenderGuard_ReorgDemote (0.00s)
+=== RUN   TestFrameSenderGuard_ReservationFollowsAccounting
+--- PASS: TestFrameSenderGuard_ReservationFollowsAccounting (0.01s)
+=== RUN   TestFrameSenderGuard_LegacyUnaffected
+--- PASS: TestFrameSenderGuard_LegacyUnaffected (0.02s)
+=== RUN   TestFrameSenderGuard_SameNonceReplacementStillWorks
+--- PASS: TestFrameSenderGuard_SameNonceReplacementStillWorks (0.00s)
+=== RUN   TestFrameSenderGuard_ReplacementKeepsSiblingQueuedReservation
+--- PASS: TestFrameSenderGuard_ReplacementKeepsSiblingQueuedReservation (0.00s)
+=== RUN   TestFramePoolSponsoredZeroBalanceSenderAdmitted
+--- PASS: TestFramePoolSponsoredZeroBalanceSenderAdmitted (0.02s)
+=== RUN   TestFramePoolSponsoredSenderValueBoundary
+--- PASS: TestFramePoolSponsoredSenderValueBoundary (0.00s)
+=== RUN   TestFramePoolSponsoredPayFrameToSenderUnchanged
+--- PASS: TestFramePoolSponsoredPayFrameToSenderUnchanged (0.00s)
+=== RUN   TestFramePoolSponsoredReplacementAccounting
+--- PASS: TestFramePoolSponsoredReplacementAccounting (0.00s)
+=== RUN   TestFramePoolSelfPaySenderCostUnchanged
+--- PASS: TestFramePoolSelfPaySenderCostUnchanged (0.00s)
+PASS
+ok  	github.com/ethereum/go-ethereum/core/txpool/legacypool	0.150s
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/txpool/locals	0.014s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/txpool/txorder	0.013s [no tests to run]
+=== RUN   TestFrameReceiptExactEncoding
+--- PASS: TestFrameReceiptExactEncoding (0.00s)
+=== RUN   TestFrameReceiptRoundTrip
+--- PASS: TestFrameReceiptRoundTrip (0.00s)
+=== RUN   TestFrameReceiptStorageRoundTrip
+--- PASS: TestFrameReceiptStorageRoundTrip (0.00s)
+=== RUN   TestFrameReceiptEncodeIndex
+--- PASS: TestFrameReceiptEncodeIndex (0.00s)
+=== RUN   TestFrameReceiptJSONRoundTrip
+--- PASS: TestFrameReceiptJSONRoundTrip (0.00s)
+=== RUN   TestFrameReceiptInvalidData
+--- PASS: TestFrameReceiptInvalidData (0.00s)
+=== RUN   TestFrameReceiptNilFrameEntry
+--- PASS: TestFrameReceiptNilFrameEntry (0.00s)
+=== RUN   TestFrameReceiptEmptyFrameList
+--- PASS: TestFrameReceiptEmptyFrameList (0.00s)
+=== RUN   TestFrameReceiptLegacyStoredFormat
+--- PASS: TestFrameReceiptLegacyStoredFormat (0.00s)
+=== RUN   TestFrameTxEffectiveGasPrice
+=== RUN   TestFrameTxEffectiveGasPrice/ZeroBaseFee
+=== RUN   TestFrameTxEffectiveGasPrice/NonZeroBaseFeeNoBinding
+=== RUN   TestFrameTxEffectiveGasPrice/FeeCapBinds
+=== RUN   TestFrameTxEffectiveGasPrice/BoundaryFullTip
+=== RUN   TestFrameTxEffectiveGasPrice/BoundaryZeroTip
+=== RUN   TestFrameTxEffectiveGasPrice/FloorToZero
+--- PASS: TestFrameTxEffectiveGasPrice (0.00s)
+    --- PASS: TestFrameTxEffectiveGasPrice/ZeroBaseFee (0.00s)
+    --- PASS: TestFrameTxEffectiveGasPrice/NonZeroBaseFeeNoBinding (0.00s)
+    --- PASS: TestFrameTxEffectiveGasPrice/FeeCapBinds (0.00s)
+    --- PASS: TestFrameTxEffectiveGasPrice/BoundaryFullTip (0.00s)
+    --- PASS: TestFrameTxEffectiveGasPrice/BoundaryZeroTip (0.00s)
+    --- PASS: TestFrameTxEffectiveGasPrice/FloorToZero (0.00s)
+=== RUN   TestFrameTxReceiptEffectiveGasPrice
+--- PASS: TestFrameTxReceiptEffectiveGasPrice (0.00s)
+=== RUN   TestFrameGasBaseCost
+--- PASS: TestFrameGasBaseCost (0.00s)
+=== RUN   TestFrameGasCalldata
+--- PASS: TestFrameGasCalldata (0.00s)
+=== RUN   TestFrameGasSignatureSchemes
+--- PASS: TestFrameGasSignatureSchemes (0.00s)
+=== RUN   TestFrameGasSignatureData
+--- PASS: TestFrameGasSignatureData (0.00s)
+=== RUN   TestFrameGasValueTransfer
+--- PASS: TestFrameGasValueTransfer (0.00s)
+=== RUN   TestFrameGasCombined
+--- PASS: TestFrameGasCombined (0.00s)
+=== RUN   TestFrameGasValidateLimit
+--- PASS: TestFrameGasValidateLimit (0.00s)
+=== RUN   TestFrameGasOverflow
+--- PASS: TestFrameGasOverflow (0.00s)
+=== RUN   TestFrameGasFloorDominatesMaxGas
+--- PASS: TestFrameGasFloorDominatesMaxGas (0.00s)
+=== RUN   TestFrameGasAccessorSanity
+--- PASS: TestFrameGasAccessorSanity (0.00s)
+=== RUN   TestFrameTxJSONRoundTrip
+--- PASS: TestFrameTxJSONRoundTrip (0.00s)
+=== RUN   TestFrameTxJSONFieldPreservation
+--- PASS: TestFrameTxJSONFieldPreservation (0.00s)
+=== RUN   TestFrameTxJSONMinimal
+--- PASS: TestFrameTxJSONMinimal (0.00s)
+=== RUN   TestFrameTxJSONInputAlias
+--- PASS: TestFrameTxJSONInputAlias (0.00s)
+=== RUN   TestFrameTxJSONInvalid
+=== RUN   TestFrameTxJSONInvalid/missing_type
+=== RUN   TestFrameTxJSONInvalid/missing_chainId
+=== RUN   TestFrameTxJSONInvalid/missing_nonce
+=== RUN   TestFrameTxJSONInvalid/missing_sender
+=== RUN   TestFrameTxJSONInvalid/missing_frames
+=== RUN   TestFrameTxJSONInvalid/empty_frames
+=== RUN   TestFrameTxJSONInvalid/missing_maxFeePerGas
+=== RUN   TestFrameTxJSONInvalid/missing_maxPriorityFeePerGas
+=== RUN   TestFrameTxJSONInvalid/too_many_frames
+=== RUN   TestFrameTxJSONInvalid/frame_mode_overflow
+=== RUN   TestFrameTxJSONInvalid/invalid_frame_mode
+=== RUN   TestFrameTxJSONInvalid/reserved_frame_flags
+=== RUN   TestFrameTxJSONInvalid/value_on_non-sender_frame
+=== RUN   TestFrameTxJSONInvalid/frame_value_overflow
+=== RUN   TestFrameTxJSONInvalid/arbitrary_signature_with_signer
+=== RUN   TestFrameTxJSONInvalid/reserved_signature_scheme
+=== RUN   TestFrameTxJSONInvalid/msg_wrong_length
+=== RUN   TestFrameTxJSONInvalid/msg_zero_digest
+=== RUN   TestFrameTxJSONInvalid/bad_blob_hash_version
+=== RUN   TestFrameTxJSONInvalid/blob_fee_without_blobs
+=== RUN   TestFrameTxJSONInvalid/base_payload_is_valid
+=== RUN   TestFrameTxJSONInvalid/malformed_hex_rejected
+--- PASS: TestFrameTxJSONInvalid (0.01s)
+    --- PASS: TestFrameTxJSONInvalid/missing_type (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/missing_chainId (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/missing_nonce (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/missing_sender (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/missing_frames (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/empty_frames (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/missing_maxFeePerGas (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/missing_maxPriorityFeePerGas (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/too_many_frames (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/frame_mode_overflow (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/invalid_frame_mode (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/reserved_frame_flags (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/value_on_non-sender_frame (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/frame_value_overflow (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/arbitrary_signature_with_signer (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/reserved_signature_scheme (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/msg_wrong_length (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/msg_zero_digest (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/bad_blob_hash_version (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/blob_fee_without_blobs (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/base_payload_is_valid (0.00s)
+    --- PASS: TestFrameTxJSONInvalid/malformed_hex_rejected (0.00s)
+=== RUN   TestFrameTxJSONSignatureIntegrity
+--- PASS: TestFrameTxJSONSignatureIntegrity (0.00s)
+=== RUN   TestFrameTxJSONGasDerivation
+--- PASS: TestFrameTxJSONGasDerivation (0.00s)
+=== RUN   TestFramePrefixRecognizedShapes
+=== RUN   TestFramePrefixRecognizedShapes/SelfRelay
+=== RUN   TestFramePrefixRecognizedShapes/SelfRelayDeploy
+=== RUN   TestFramePrefixRecognizedShapes/CanonicalPaymaster
+=== RUN   TestFramePrefixRecognizedShapes/CanonicalPaymasterDepl
+--- PASS: TestFramePrefixRecognizedShapes (0.00s)
+    --- PASS: TestFramePrefixRecognizedShapes/SelfRelay (0.00s)
+    --- PASS: TestFramePrefixRecognizedShapes/SelfRelayDeploy (0.00s)
+    --- PASS: TestFramePrefixRecognizedShapes/CanonicalPaymaster (0.00s)
+    --- PASS: TestFramePrefixRecognizedShapes/CanonicalPaymasterDepl (0.00s)
+=== RUN   TestFramePrefixRejectsUnknownShapes
+=== RUN   TestFramePrefixRejectsUnknownShapes/TruncatedPaymaster
+=== RUN   TestFramePrefixRejectsUnknownShapes/SenderModeVerify
+=== RUN   TestFramePrefixRejectsUnknownShapes/OnlyVerifyAlone
+=== RUN   TestFramePrefixRejectsUnknownShapes/DeployAlone
+=== RUN   TestFramePrefixRejectsUnknownShapes/DeployBetweenVerifyPay
+=== RUN   TestFramePrefixRejectsUnknownShapes/DeployInsidePaymaster
+=== RUN   TestFramePrefixRejectsUnknownShapes/DoubleDeploy
+=== RUN   TestFramePrefixRejectsUnknownShapes/VerifyFlagsZero
+=== RUN   TestFramePrefixRejectsUnknownShapes/DeployWithApproveFlags
+=== RUN   TestFramePrefixRejectsUnknownShapes/SelfVerifyWrongTarget
+=== RUN   TestFramePrefixRejectsUnknownShapes/EmptyPrefix
+=== RUN   TestFramePrefixRejectsUnknownShapes/PayAlone
+=== RUN   TestFramePrefixRejectsUnknownShapes/OnlyVerifyWrongTarget
+=== RUN   TestFramePrefixRejectsUnknownShapes/PayWrongScope
+=== RUN   TestFramePrefixRejectsUnknownShapes/DeployAfterPrefixIsPostOp
+--- PASS: TestFramePrefixRejectsUnknownShapes (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/TruncatedPaymaster (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/SenderModeVerify (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/OnlyVerifyAlone (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/DeployAlone (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/DeployBetweenVerifyPay (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/DeployInsidePaymaster (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/DoubleDeploy (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/VerifyFlagsZero (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/DeployWithApproveFlags (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/SelfVerifyWrongTarget (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/EmptyPrefix (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/PayAlone (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/OnlyVerifyWrongTarget (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/PayWrongScope (0.00s)
+    --- PASS: TestFramePrefixRejectsUnknownShapes/DeployAfterPrefixIsPostOp (0.00s)
+=== RUN   TestFramePrefixAtomicBatchFlag
+=== RUN   TestFramePrefixAtomicBatchFlag/InPrefix
+=== RUN   TestFramePrefixAtomicBatchFlag/ExpiryThenFlagged
+=== RUN   TestFramePrefixAtomicBatchFlag/PostPrefixOK
+--- PASS: TestFramePrefixAtomicBatchFlag (0.00s)
+    --- PASS: TestFramePrefixAtomicBatchFlag/InPrefix (0.00s)
+    --- PASS: TestFramePrefixAtomicBatchFlag/ExpiryThenFlagged (0.00s)
+    --- PASS: TestFramePrefixAtomicBatchFlag/PostPrefixOK (0.00s)
+=== RUN   TestFramePrefixNoVerifyAfterPrefix
+--- PASS: TestFramePrefixNoVerifyAfterPrefix (0.00s)
+=== RUN   TestFramePrefixVerifyGasCaps
+=== RUN   TestFramePrefixVerifyGasCaps/ExactlyAtExecCap
+=== RUN   TestFramePrefixVerifyGasCaps/OneOverExecCap
+=== RUN   TestFramePrefixVerifyGasCaps/SubstantiallyOverExecCap
+=== RUN   TestFramePrefixVerifyGasCaps/ExactlyAtStateCap
+=== RUN   TestFramePrefixVerifyGasCaps/OneOverStateCap
+=== RUN   TestFramePrefixVerifyGasCaps/ExecAndStateAreSeparate
+=== RUN   TestFramePrefixVerifyGasCaps/SumAcrossPrefix
+=== RUN   TestFramePrefixVerifyGasCaps/PostPrefixFramesExempt
+--- PASS: TestFramePrefixVerifyGasCaps (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/ExactlyAtExecCap (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/OneOverExecCap (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/SubstantiallyOverExecCap (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/ExactlyAtStateCap (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/OneOverStateCap (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/ExecAndStateAreSeparate (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/SumAcrossPrefix (0.00s)
+    --- PASS: TestFramePrefixVerifyGasCaps/PostPrefixFramesExempt (0.00s)
+=== RUN   TestFramePrefixToolShapeRegression
+--- PASS: TestFramePrefixToolShapeRegression (0.00s)
+=== RUN   TestFramePrefixSignatureCostContribution
+=== RUN   TestFramePrefixSignatureCostContribution/ArbitraryIs100
+=== RUN   TestFramePrefixSignatureCostContribution/P256Is6700
+=== RUN   TestFramePrefixSignatureCostContribution/P256OneOver
+=== RUN   TestFramePrefixSignatureCostContribution/MultipleSignaturesSum
+--- PASS: TestFramePrefixSignatureCostContribution (0.00s)
+    --- PASS: TestFramePrefixSignatureCostContribution/ArbitraryIs100 (0.00s)
+    --- PASS: TestFramePrefixSignatureCostContribution/P256Is6700 (0.00s)
+    --- PASS: TestFramePrefixSignatureCostContribution/P256OneOver (0.00s)
+    --- PASS: TestFramePrefixSignatureCostContribution/MultipleSignaturesSum (0.00s)
+=== RUN   TestFramePrefixExpiryVerifier
+=== RUN   TestFramePrefixExpiryVerifier/FutureDeadlineEachShape
+=== RUN   TestFramePrefixExpiryVerifier/ExpiredDeadline
+=== RUN   TestFramePrefixExpiryVerifier/BoundaryEqualityAccepted
+=== RUN   TestFramePrefixExpiryVerifier/WrongPlacement
+=== RUN   TestFramePrefixExpiryVerifier/SecondExpiryFrame
+=== RUN   TestFramePrefixExpiryVerifier/MalformedDataLength
+=== RUN   TestFramePrefixExpiryVerifier/MalformedFlags
+=== RUN   TestFramePrefixExpiryVerifier/MalformedValue
+=== RUN   TestFramePrefixExpiryVerifier/MalformedStateLimit
+=== RUN   TestFramePrefixExpiryVerifier/DeadlineBigEndian
+--- PASS: TestFramePrefixExpiryVerifier (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/FutureDeadlineEachShape (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/ExpiredDeadline (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/BoundaryEqualityAccepted (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/WrongPlacement (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/SecondExpiryFrame (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/MalformedDataLength (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/MalformedFlags (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/MalformedValue (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/MalformedStateLimit (0.00s)
+    --- PASS: TestFramePrefixExpiryVerifier/DeadlineBigEndian (0.00s)
+=== RUN   TestFramePrefixExpirySkipsShapeMatching
+--- PASS: TestFramePrefixExpirySkipsShapeMatching (0.00s)
+=== RUN   TestValidateFrameMempoolPrefixNonFrame
+--- PASS: TestValidateFrameMempoolPrefixNonFrame (0.00s)
+=== RUN   TestFrameValidateSecp256k1
+=== RUN   TestFrameValidateSecp256k1/valid_omitted_signer_resolves_to_sender
+=== RUN   TestFrameValidateSecp256k1/valid_explicit_signer
+=== RUN   TestFrameValidateSecp256k1/corrupted_signature_rejected
+=== RUN   TestFrameValidateSecp256k1/wrong_key_rejected
+=== RUN   TestFrameValidateSecp256k1/explicit_signer_mismatch_rejected
+=== RUN   TestFrameValidateSecp256k1/bad_lengths_rejected
+=== RUN   TestFrameValidateSecp256k1/invalid_recovery_ids_rejected
+=== RUN   TestFrameValidateSecp256k1/out_of_range_scalars_rejected
+--- PASS: TestFrameValidateSecp256k1 (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/valid_omitted_signer_resolves_to_sender (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/valid_explicit_signer (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/corrupted_signature_rejected (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/wrong_key_rejected (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/explicit_signer_mismatch_rejected (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/bad_lengths_rejected (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/invalid_recovery_ids_rejected (0.00s)
+    --- PASS: TestFrameValidateSecp256k1/out_of_range_scalars_rejected (0.00s)
+=== RUN   TestFrameValidateExplicitMsg
+=== RUN   TestFrameValidateExplicitMsg/valid_explicit_digest
+=== RUN   TestFrameValidateExplicitMsg/canonical_hash_signature_does_not_satisfy_explicit_digest
+=== RUN   TestFrameValidateExplicitMsg/bad_msg_lengths_rejected
+=== RUN   TestFrameValidateExplicitMsg/zero_explicit_digest_rejected
+--- PASS: TestFrameValidateExplicitMsg (0.00s)
+    --- PASS: TestFrameValidateExplicitMsg/valid_explicit_digest (0.00s)
+    --- PASS: TestFrameValidateExplicitMsg/canonical_hash_signature_does_not_satisfy_explicit_digest (0.00s)
+    --- PASS: TestFrameValidateExplicitMsg/bad_msg_lengths_rejected (0.00s)
+    --- PASS: TestFrameValidateExplicitMsg/zero_explicit_digest_rejected (0.00s)
+=== RUN   TestFrameValidateArbitrary
+=== RUN   TestFrameValidateArbitrary/valid_structural_entry
+=== RUN   TestFrameValidateArbitrary/signer_metadata_rejected
+=== RUN   TestFrameValidateArbitrary/signature_bytes_preserved_unverified
+--- PASS: TestFrameValidateArbitrary (0.00s)
+    --- PASS: TestFrameValidateArbitrary/valid_structural_entry (0.00s)
+    --- PASS: TestFrameValidateArbitrary/signer_metadata_rejected (0.00s)
+    --- PASS: TestFrameValidateArbitrary/signature_bytes_preserved_unverified (0.00s)
+=== RUN   TestFrameValidateP256
+=== RUN   TestFrameValidateP256/valid_explicit_signer
+=== RUN   TestFrameValidateP256/omitted_signer_resolves_to_sender
+=== RUN   TestFrameValidateP256/corrupted_signature_rejected
+=== RUN   TestFrameValidateP256/signer_address_mismatch_rejected
+=== RUN   TestFrameValidateP256/off-curve_coordinates_rejected
+=== RUN   TestFrameValidateP256/bad_lengths_rejected
+--- PASS: TestFrameValidateP256 (0.00s)
+    --- PASS: TestFrameValidateP256/valid_explicit_signer (0.00s)
+    --- PASS: TestFrameValidateP256/omitted_signer_resolves_to_sender (0.00s)
+    --- PASS: TestFrameValidateP256/corrupted_signature_rejected (0.00s)
+    --- PASS: TestFrameValidateP256/signer_address_mismatch_rejected (0.00s)
+    --- PASS: TestFrameValidateP256/off-curve_coordinates_rejected (0.00s)
+    --- PASS: TestFrameValidateP256/bad_lengths_rejected (0.00s)
+=== RUN   TestFrameValidateP256Scalars
+=== RUN   TestFrameValidateP256Scalars/valid_low-s_passes
+=== RUN   TestFrameValidateP256Scalars/mathematically_valid_high-s_rejected
+=== RUN   TestFrameValidateP256Scalars/zero_r_rejected
+=== RUN   TestFrameValidateP256Scalars/zero_s_rejected
+=== RUN   TestFrameValidateP256Scalars/r_equal_to_group_order_rejected
+=== RUN   TestFrameValidateP256Scalars/s_equal_to_group_order_rejected
+--- PASS: TestFrameValidateP256Scalars (0.00s)
+    --- PASS: TestFrameValidateP256Scalars/valid_low-s_passes (0.00s)
+    --- PASS: TestFrameValidateP256Scalars/mathematically_valid_high-s_rejected (0.00s)
+    --- PASS: TestFrameValidateP256Scalars/zero_r_rejected (0.00s)
+    --- PASS: TestFrameValidateP256Scalars/zero_s_rejected (0.00s)
+    --- PASS: TestFrameValidateP256Scalars/r_equal_to_group_order_rejected (0.00s)
+    --- PASS: TestFrameValidateP256Scalars/s_equal_to_group_order_rejected (0.00s)
+=== RUN   TestFrameValidateMultipleEntries
+=== RUN   TestFrameValidateMultipleEntries/one_invalid_entry_fails_all
+=== RUN   TestFrameValidateMultipleEntries/all_valid_entries_pass
+=== RUN   TestFrameValidateMultipleEntries/error_identifies_entry_index
+--- PASS: TestFrameValidateMultipleEntries (0.00s)
+    --- PASS: TestFrameValidateMultipleEntries/one_invalid_entry_fails_all (0.00s)
+    --- PASS: TestFrameValidateMultipleEntries/all_valid_entries_pass (0.00s)
+    --- PASS: TestFrameValidateMultipleEntries/error_identifies_entry_index (0.00s)
+=== RUN   TestValidateFrameSignaturesWrapper
+--- PASS: TestValidateFrameSignaturesWrapper (0.00s)
+=== RUN   TestFrameK1RecoveryRegression
+--- PASS: TestFrameK1RecoveryRegression (0.00s)
+=== RUN   TestFrameTxRoundTrip
+--- PASS: TestFrameTxRoundTrip (0.00s)
+=== RUN   TestFrameTxRLPStreamRoundTrip
+--- PASS: TestFrameTxRLPStreamRoundTrip (0.00s)
+=== RUN   TestFrameTxInvalidPayloads
+=== RUN   TestFrameTxInvalidPayloads/no_frames
+=== RUN   TestFrameTxInvalidPayloads/too_many_frames
+=== RUN   TestFrameTxInvalidPayloads/invalid_mode
+=== RUN   TestFrameTxInvalidPayloads/reserved_flags
+=== RUN   TestFrameTxInvalidPayloads/value_on_non-sender_frame
+=== RUN   TestFrameTxInvalidPayloads/atomic_flag_on_VERIFY_frame
+=== RUN   TestFrameTxInvalidPayloads/atomic_flag_on_last_frame
+=== RUN   TestFrameTxInvalidPayloads/atomic_batch_into_VERIFY_frame
+=== RUN   TestFrameTxInvalidPayloads/approval_scope_on_batched_frame
+=== RUN   TestFrameTxInvalidPayloads/reserved_signature_scheme
+=== RUN   TestFrameTxInvalidPayloads/signer_on_ARBITRARY_signature
+=== RUN   TestFrameTxInvalidPayloads/wrong_signer_length
+=== RUN   TestFrameTxInvalidPayloads/msg_wrong_length
+=== RUN   TestFrameTxInvalidPayloads/msg_33_bytes
+=== RUN   TestFrameTxInvalidPayloads/explicit_zero_msg_digest
+=== RUN   TestFrameTxInvalidPayloads/blob_fee_without_blobs
+=== RUN   TestFrameTxInvalidPayloads/bad_blob_hash_version
+--- PASS: TestFrameTxInvalidPayloads (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/no_frames (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/too_many_frames (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/invalid_mode (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/reserved_flags (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/value_on_non-sender_frame (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/atomic_flag_on_VERIFY_frame (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/atomic_flag_on_last_frame (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/atomic_batch_into_VERIFY_frame (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/approval_scope_on_batched_frame (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/reserved_signature_scheme (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/signer_on_ARBITRARY_signature (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/wrong_signer_length (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/msg_wrong_length (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/msg_33_bytes (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/explicit_zero_msg_digest (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/blob_fee_without_blobs (0.00s)
+    --- PASS: TestFrameTxInvalidPayloads/bad_blob_hash_version (0.00s)
+=== RUN   TestFrameTxBlobVersionedHashesValid
+--- PASS: TestFrameTxBlobVersionedHashesValid (0.00s)
+=== RUN   TestFrameTxSigHashElision
+--- PASS: TestFrameTxSigHashElision (0.00s)
+=== RUN   TestFrameTxCopyIndependence
+--- PASS: TestFrameTxCopyIndependence (0.00s)
+=== RUN   TestFrameTxAccessors
+--- PASS: TestFrameTxAccessors (0.00s)
+=== RUN   TestFrameTxTruncatedAndRegression
+--- PASS: TestFrameTxTruncatedAndRegression (0.00s)
+=== RUN   TestFrameTxValueTransferCost
+--- PASS: TestFrameTxValueTransferCost (0.00s)
+PASS
+ok  	github.com/ethereum/go-ethereum/core/types	3.740s
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/types/bal	0.007s [no tests to run]
+=== RUN   TestEIP3298ClearRefundRemoved
+--- PASS: TestEIP3298ClearRefundRemoved (0.00s)
+=== RUN   TestEIP3298DirtyDeleteGrantRemoved
+--- PASS: TestEIP3298DirtyDeleteGrantRemoved (0.00s)
+=== RUN   TestEIP3298WriteReversalPreserved
+--- PASS: TestEIP3298WriteReversalPreserved (0.00s)
+=== RUN   TestEIP3298ChargesUnchanged
+--- PASS: TestEIP3298ChargesUnchanged (0.00s)
+=== RUN   TestEIP5920GasMatrix
+=== RUN   TestEIP5920GasMatrix/warm-existing-zeroval
+=== RUN   TestEIP5920GasMatrix/warm-existing-value
+=== RUN   TestEIP5920GasMatrix/cold-existing-zeroval
+=== RUN   TestEIP5920GasMatrix/cold-existing-value
+=== RUN   TestEIP5920GasMatrix/warm-newaccount-value
+=== RUN   TestEIP5920GasMatrix/cold-newaccount-value
+=== RUN   TestEIP5920GasMatrix/cold-newaccount-zeroval
+--- PASS: TestEIP5920GasMatrix (0.00s)
+    --- PASS: TestEIP5920GasMatrix/warm-existing-zeroval (0.00s)
+    --- PASS: TestEIP5920GasMatrix/warm-existing-value (0.00s)
+    --- PASS: TestEIP5920GasMatrix/cold-existing-zeroval (0.00s)
+    --- PASS: TestEIP5920GasMatrix/cold-existing-value (0.00s)
+    --- PASS: TestEIP5920GasMatrix/warm-newaccount-value (0.00s)
+    --- PASS: TestEIP5920GasMatrix/cold-newaccount-value (0.00s)
+    --- PASS: TestEIP5920GasMatrix/cold-newaccount-zeroval (0.00s)
+=== RUN   TestEIP5920StackOrder
+--- PASS: TestEIP5920StackOrder (0.00s)
+=== RUN   TestEIP5920StaticHalt
+--- PASS: TestEIP5920StaticHalt (0.00s)
+=== RUN   TestEIP5920AddressRange
+--- PASS: TestEIP5920AddressRange (0.00s)
+=== RUN   TestEIP5920InsufficientBalance
+--- PASS: TestEIP5920InsufficientBalance (0.00s)
+=== RUN   TestEIP5920SuccessPush
+--- PASS: TestEIP5920SuccessPush (0.00s)
+=== RUN   TestEIP5920MarksWarm
+--- PASS: TestEIP5920MarksWarm (0.00s)
+=== RUN   TestEIP5920SelfPay
+--- PASS: TestEIP5920SelfPay (0.00s)
+=== RUN   TestEIP5920PreForkUndefined
+--- PASS: TestEIP5920PreForkUndefined (0.00s)
+=== RUN   TestEIP5920RulesNotMergeGated
+--- PASS: TestEIP5920RulesNotMergeGated (0.00s)
+=== RUN   TestEIP5920AmsterdamTransferLog
+--- PASS: TestEIP5920AmsterdamTransferLog (0.00s)
+=== RUN   TestEIP5920TxLevelEffects
+--- PASS: TestEIP5920TxLevelEffects (0.00s)
+=== RUN   TestEIP7709ServesFromRing
+--- PASS: TestEIP7709ServesFromRing (0.00s)
+=== RUN   TestEIP7709WindowBoundaries
+=== RUN   TestEIP7709WindowBoundaries/parent
+=== RUN   TestEIP7709WindowBoundaries/window-bottom
+=== RUN   TestEIP7709WindowBoundaries/below-window
+=== RUN   TestEIP7709WindowBoundaries/self
+=== RUN   TestEIP7709WindowBoundaries/future
+=== RUN   TestEIP7709WindowBoundaries/overflow
+--- PASS: TestEIP7709WindowBoundaries (0.00s)
+    --- PASS: TestEIP7709WindowBoundaries/parent (0.00s)
+    --- PASS: TestEIP7709WindowBoundaries/window-bottom (0.00s)
+    --- PASS: TestEIP7709WindowBoundaries/below-window (0.00s)
+    --- PASS: TestEIP7709WindowBoundaries/self (0.00s)
+    --- PASS: TestEIP7709WindowBoundaries/future (0.00s)
+    --- PASS: TestEIP7709WindowBoundaries/overflow (0.00s)
+=== RUN   TestEIP7709RingWraparound
+--- PASS: TestEIP7709RingWraparound (0.00s)
+=== RUN   TestEIP7709SloadGasAndWarming
+--- PASS: TestEIP7709SloadGasAndWarming (0.00s)
+=== RUN   TestEIP7709GasOutOfWindow
+--- PASS: TestEIP7709GasOutOfWindow (0.00s)
+=== RUN   TestEIP7709OverflowArg
+--- PASS: TestEIP7709OverflowArg (0.00s)
+=== RUN   TestEIP7709SmallChainWindow
+--- PASS: TestEIP7709SmallChainWindow (0.00s)
+=== RUN   TestEIP7709IncompleteHistory
+--- PASS: TestEIP7709IncompleteHistory (0.00s)
+=== RUN   TestEIP7709FrameTxInherits
+--- PASS: TestEIP7709FrameTxInherits (0.00s)
+=== RUN   TestEIP7709PreBogotaUnchanged
+--- PASS: TestEIP7709PreBogotaUnchanged (0.00s)
+=== RUN   TestStateGasMeteredAtFrameBoundary
+=== RUN   TestStateGasMeteredAtFrameBoundary/revert
+=== RUN   TestStateGasMeteredAtFrameBoundary/halt
+--- PASS: TestStateGasMeteredAtFrameBoundary (0.00s)
+    --- PASS: TestStateGasMeteredAtFrameBoundary/revert (0.00s)
+    --- PASS: TestStateGasMeteredAtFrameBoundary/halt (0.00s)
+=== RUN   TestHaltFrameTerminalState
+--- PASS: TestHaltFrameTerminalState (0.00s)
+=== RUN   TestHaltFrameTerminalStateFuzz
+--- PASS: TestHaltFrameTerminalStateFuzz (0.12s)
+=== RUN   TestFrameTxParam
+--- PASS: TestFrameTxParam (0.00s)
+=== RUN   TestFrameDataLoadCopy
+--- PASS: TestFrameDataLoadCopy (0.00s)
+=== RUN   TestFrameParam
+--- PASS: TestFrameParam (0.00s)
+=== RUN   TestApproveOpcodeInNonFrameTx
+--- PASS: TestApproveOpcodeInNonFrameTx (0.00s)
+=== RUN   TestFrameInstructionSet
+--- PASS: TestFrameInstructionSet (0.00s)
+PASS
+ok  	github.com/ethereum/go-ethereum/core/vm	0.153s
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/vm/program	0.014s [no tests to run]
+testing: warning: no tests to run
+PASS
+ok  	github.com/ethereum/go-ethereum/core/vm/runtime	0.014s [no tests to run]
+FAIL

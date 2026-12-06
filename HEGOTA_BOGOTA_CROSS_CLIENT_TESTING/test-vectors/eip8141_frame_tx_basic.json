@@ -1,0 +1,70 @@
+{
+  "testName": "frame_tx_basic_structure",
+  "eip": 8141,
+  "description": "FrameTx type 0x06 with verify, approve, default frames",
+  "specRef": "EIP-8141 Frame Transaction Format",
+  "testSource": "TestFrameApproveAndDefaultExecution, TestFrameSenderExecution",
+  "input": {
+    "type": "0x06",
+    "chainId": "0x539",
+    "nonce": "0x0",
+    "maxFeePerGas": "0x3b9aca00",
+    "maxPriorityFeePerGas": "0x3b9aca00",
+    "gasLimit": "0x5208",
+    "frames": [
+      {
+        "mode": "VERIFY",
+        "flags": "0x2",
+        "limits": {
+          "executionGas": "0x186a0",
+          "stateGas": "0x493e0"
+        }
+      },
+      {
+        "mode": "APPROVE",
+        "flags": "0x1",
+        "target": "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+        "limits": {
+          "executionGas": "0x186a0",
+          "stateGas": "0x493e0"
+        }
+      },
+      {
+        "mode": "DEFAULT",
+        "flags": "0x0",
+        "target": "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+        "limits": {
+          "executionGas": "0xf4240",
+          "stateGas": "0x2dc6c0"
+        }
+      }
+    ],
+    "signatures": [
+      {
+        "scheme": "secp256k1",
+        "signature": "0x..."
+      }
+    ]
+  },
+  "expected": {
+    "acceptance": true,
+    "gasUsed": {
+      "execution": "~21000",
+      "state": "~50000"
+    },
+    "receipt": {
+      "status": "0x1",
+      "frameResults": 3
+    }
+  },
+  "failureConditions": [
+    "Invalid frame mode sequence",
+    "Exceeds per-frame gas limits",
+    "Missing required frames",
+    "Invalid signature scheme"
+  ],
+  "gasConstants": {
+    "TX_FRAME_INTRINSIC": "12000",
+    "TX_PER_FRAME": "475"
+  }
+}

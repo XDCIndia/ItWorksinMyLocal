@@ -1,0 +1,69 @@
+{
+  "name": "bogota-eips-test",
+  "description": "Test network for 7 Bogotá EIPs using XDC Geth with implementations from Parth-4518/xdc-xdpos-debugging-exercise fork. 4 validators (2 oldxdc + 2 geth with Bogotá EIPs).",
+  "chainId": 20118,
+  "validators": 4,
+  "clients": [
+    {
+      "id": "validator1",
+      "client": "oldxdc",
+      "role": "validator",
+      "mine": true
+    },
+    {
+      "id": "validator2",
+      "client": "oldxdc",
+      "role": "validator",
+      "mine": true
+    },
+    {
+      "id": "validator3",
+      "client": "geth",
+      "role": "validator",
+      "mine": true,
+      "buildFromSource": true,
+      "repo": "https://github.com/Parth-4518/xdc-xdpos-debugging-exercise",
+      "branch": "hegota-phase14"
+    },
+    {
+      "id": "validator4",
+      "client": "geth",
+      "role": "validator",
+      "mine": true,
+      "buildFromSource": true,
+      "repo": "https://github.com/Parth-4518/xdc-xdpos-debugging-exercise",
+      "branch": "hegota-phase14"
+    }
+  ],
+  "genesis": {
+    "period": 1,
+    "epoch": 900,
+    "gap": 450,
+    "switchBlock": 900,
+    "v2Config": [
+      { "fromBlock": 0, "minePeriod": 1, "certificateThreshold": 0.667 }
+    ]
+  },
+  "eips": [
+    "EIP-8141: Frame Transactions",
+    "EIP-8131: Unified Transaction Content Gas Floor",
+    "EIP-2780: EOF / Resource-Based Intrinsic Gas",
+    "EIP-7709: BLOCKHASH from Storage (EIP-2935)",
+    "EIP-7623: Increase Calldata Cost",
+    "EIP-3298: Remove Storage-Clear Refund",
+    "EIP-5920: PAY Opcode"
+  ],
+  "verification": {
+    "preSwitch": "Blocks 1-899: oldxdc validators produce blocks, geth follows",
+    "postSwitch": "Block 900+: All 4 validators participate in XDPoS v2",
+    "eipVerification": [
+      "EIP-8141: FrameTx type 0x06 accepted and executed",
+      "EIP-8131: Transaction floor enforced",
+      "EIP-2780: EOF delegation works",
+      "EIP-7709: BLOCKHASH returns historical hashes from storage",
+      "EIP-7623: Calldata priced at 4/16 gas per byte",
+      "EIP-3298: No storage-clear refunds",
+      "EIP-5920: PAY opcode executes value transfers"
+    ]
+  }
+}

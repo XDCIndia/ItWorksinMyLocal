@@ -1,0 +1,352 @@
+{
+  "testName": "eip5920_pay_vectors",
+  "eip": 5920,
+  "description": "PAY Opcode test vectors",
+  "specRef": "EIP-5920 PAY Opcode",
+  "testSource": "TestP1EIP5920PayTransferSettlement, TestP1EIP5920PayUnder8131Floor, TestP1EIP5920PayRevertRollsBack, TestP3EIP5920x7709PayThenBlockhash, TestEIP5920GasMatrix",
+  "constants": {
+    "PAY_OPCODE": 0xf0,
+    "PAY_GAS_COST": {
+      "WARM_ACCESS": 100,
+      "CALL_VALUE": 9000,
+      "CALL_STIPEND": 2300,
+      "TOTAL": 11400
+    }
+  },
+  "vectors": [
+    {
+      "name": "pay_transfer_settlement",
+      "description": "PAY value transfer, gas decomposition",
+      "input": {
+        "stack": [
+          "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+          "0xde0b6b3a7640000"
+        ],
+        "opcode": "PAY (0xf0)",
+        "preState": {
+          "sender": {
+            "address": "0x1234567890123456789012345678901234567890",
+            "balance": "0xde0b6b3a76400000"
+          },
+          "recipient": {
+            "address": "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+            "balance": "0x0"
+          }
+        }
+      },
+      "expected": {
+        "gasCost": 11400,
+        "recipientBalance": "0xde0b6b3a7640000",
+        "senderBalance": "0xde0b6b3a76400000 - 0xde0b6b3a7640000 - 11400",
+        "stackResult": ["0x1"],
+        "stateChanges": {
+          "senderBalance": "decreased",
+          "recipientBalance": "increased"
+        }
+      }
+    },
+    {
+      "name": "pay_under_8131_floor",
+      "description": "PAY transaction under EIP-8131 floor",
+      "input": {
+        "type": "0x06",
+        "frames": [
+          {
+            "mode": "DEFAULT",
+            "flags": "0x2",
+            "target": "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+            "limits": {
+              "executionGas": "0x186a0",
+              "stateGas": "0x493e0"
+            }
+          }
+        ],
+        "payload": {
+          "opcode": "PAY",
+          "stack": [
+            "0x742d35Cc6634C0532925a3b8D4C0532925a3b8D4",
+            "0x1"
+          ]
+        }
+      },
+      "expected": {
+        "note": "Test expects floor-bound 41480, actual 35480 - known failure",
+        "gasUsed": 35480,
+        "expectedFloor": 41480,
+        "status": "KNOWN_FAILURE"
+      }
+    },
+    {
+      "name": "pay_revert_rolls_back",
+      "description": "SSTORE + PAY inside frame that REVERTs",
+      "input": {
+        "frameMode": "DEFAULT",
+        "execution": [
+          "SSTORE 0x0 0x1",
+          "PAY recipient 0x100",
+          "REVERT"
+        ]
+      },
+      "expected": {
+        "stateChanges": "rolled_back",
+        "storage": "unchanged",
+        "balances": "unchanged",
+        "receipt": {
+          "status": "0x0"
+        }
+      }
+    },
+    {
+      "name": "pay_then_blockhash",
+      "description": "PAY then BLOCKHASH interaction",
+      "input": {
+        "frameMode": "DEFAULT",
+        "execution": [
+          "PAY recipient 0x100",
+          "BLOCKHASH current - 100"
+        ]
+      },
+      "expected": {
+        "paySuccess": true,
+        "blockhashResult": "historical_hash",
+        "gasCost": "PAY + BLOCKHASH",
+        "stateChanges": "both_applied"
+      }
+    },
+    {
+      "name": "pay_gas_matrix_warm_existing_zero_value",
+      "description": "PAY to warm existing account, zero value",
+      "input": {
+        "recipient": "warm_existing",
+        "value": "0x0"
+      },
+      "expected": {
+        "gasCost": 11400,
+        "components": {
+          "WARM_ACCESS": 100,
+          "CALL_VALUE": 0,
+          "CALL_STIPEND": 2300,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    },
+    {
+      "name": "pay_gas_matrix_warm_existing_value",
+      "description": "PAY to warm existing account, with value",
+      "input": {
+        "recipient": "warm_existing",
+        "value": "0xde0b6b3a7640000"
+      },
+      "expected": {
+        "gasCost": 11400,
+        "components": {
+          "WARM_ACCESS": 100,
+          "CALL_VALUE": 9000,
+          "CALL_STIPEND": 2300,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    },
+    {
+      "name": "pay_gas_matrix_cold_existing_zero_value",
+      "description": "PAY to cold existing account, zero value",
+      "input": {
+        "recipient": "cold_existing",
+        "value": "0x0"
+      },
+      "expected": {
+        "gasCost": 14400,
+        "components": {
+          "COLD_ACCOUNT_ACCESS": 3000,
+          "CALL_VALUE": 0,
+          "CALL_STIPEND": 2300,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    },
+    {
+      "name": "pay_gas_matrix_cold_existing_value",
+      "description": "PAY to cold existing account, with value",
+      "input": {
+        "recipient": "cold_existing",
+        "value": "0xde0b6b3a7640000"
+      },
+      "expected": {
+        "gasCost": 14400,
+        "components": {
+          "COLD_ACCOUNT_ACCESS": 3000,
+          "CALL_VALUE": 9000,
+          "CALL_STIPEND": 2300,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    },
+    {
+      "name": "pay_gas_matrix_warm_new_account_value",
+      "description": "PAY to warm new account (newly created), with value",
+      "input": {
+        "recipient": "warm_new",
+        "value": "0xde0b6b3a7640000"
+      },
+      "expected": {
+        "gasCost": 39400,
+        "components": {
+          "WARM_ACCESS": 100,
+          "CALL_VALUE": 9000,
+          "CALL_STIPEND": 2300,
+          "CALL_NEW_ACCOUNT": 25000,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    },
+    {
+      "name": "pay_gas_matrix_cold_new_account_value",
+      "description": "PAY to cold new account, with value",
+      "input": {
+        "recipient": "cold_new",
+        "value": "0xde0b6b3a7640000"
+      },
+      "expected": {
+        "gasCost": 42400,
+        "components": {
+          "COLD_ACCOUNT_ACCESS": 3000,
+          "CALL_VALUE": 9000,
+          "CALL_STIPEND": 2300,
+          "CALL_NEW_ACCOUNT": 25000,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    },
+    {
+      "name": "pay_gas_matrix_cold_new_account_zero_value",
+      "description": "PAY to cold new account, zero value",
+      "input": {
+        "recipient": "cold_new",
+        "value": "0x0"
+      },
+      "expected": {
+        "gasCost": 33400,
+        "components": {
+          "COLD_ACCOUNT_ACCESS": 3000,
+          "CALL_VALUE": 0,
+          "CALL_STIPEND": 2300,
+          "CALL_NEW_ACCOUNT": 25000,
+          "ACCOUNT_WRITE": 9000
+        }
+      }
+    }
+  ],
+  "failureVectors": [
+    {
+      "name": "pay_insufficient_balance",
+      "description": "PAY with insufficient sender balance",
+      "input": {
+        "senderBalance": "100",
+        "value": "1000",
+        "opcode": "PAY"
+      },
+      "expected": {
+        "result": "revert",
+        "stateChanges": "none",
+        "gasConsumed": "up_to_failure"
+      }
+    },
+    {
+      "name": "pay_zero_value",
+      "description": "PAY with zero value",
+      "input": {
+        "value": "0x0",
+        "opcode": "PAY"
+      },
+      "expected": {
+        "result": "success",
+        "gasCost": "includes_account_write",
+        "recipientBalance": "unchanged"
+      }
+    },
+    {
+      "name": "pay_invalid_recipient",
+      "description": "PAY to invalid recipient (e.g., 0x0 with value)",
+      "input": {
+        "recipient": "0x0000000000000000000000000000000000000000",
+        "value": "0x100"
+      },
+      "expected": {
+        "result": "success_or_revert_per_spec",
+        "note": "Behavior per EIP-5920 spec"
+      }
+    },
+    {
+      "name": "pay_static_halt",
+      "description": "PAY in static call context",
+      "input": {
+        "context": "static_call",
+        "opcode": "PAY"
+      },
+      "expected": {
+        "result": "revert",
+        "error": "static call violation"
+      }
+    },
+    {
+      "name": "pay_self_pay",
+      "description": "PAY to self",
+      "input": {
+        "recipient": "sender",
+        "value": "0x100"
+      },
+      "expected": {
+        "result": "success",
+        "balanceChange": "net_zero_minus_gas"
+      }
+    },
+    {
+      "name": "pay_pre_fork_undefined",
+      "description": "PAY before fork activation",
+      "input": {
+        "fork": "pre-Bogotá",
+        "opcode": "PAY"
+      },
+      "expected": {
+        "result": "undefined_opcode_revert"
+      }
+    },
+    {
+      "name": "pay_rules_not_merge_gated",
+      "description": "PAY rules not merge-gated",
+      "input": {
+        "context": "post-merge_pre-Bogotá",
+        "opcode": "PAY"
+      },
+      "expected": {
+        "result": "undefined_opcode_revert",
+        "note": "Only active at Bogotá fork"
+      }
+    },
+    {
+      "name": "pay_amsterdam_transfer_log",
+      "description": "PAY emits transfer log under Amsterdam",
+      "input": {
+        "fork": "Amsterdam",
+        "opcode": "PAY",
+        "value": "0x100"
+      },
+      "expected": {
+        "transferLog": "emitted",
+        "note": "EIP-5920 transfer log behavior"
+      }
+    },
+    {
+      "name": "pay_tx_level_effects",
+      "description": "PAY transaction-level effects",
+      "input": {
+        "frameMode": "DEFAULT",
+        "execution": "PAY + other_ops"
+      },
+      "expected": {
+        "stateChanges": "accumulated",
+        "gasAccounting": "correct"
+      }
+    }
+  ]
+}

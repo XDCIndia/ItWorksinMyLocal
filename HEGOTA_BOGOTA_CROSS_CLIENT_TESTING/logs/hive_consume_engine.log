@@ -1,0 +1,1 @@
+can't get docker version: Get "http://unix.sock/v1.44/version": dial unix /var/run/docker.sock: connect: no such file or directory
