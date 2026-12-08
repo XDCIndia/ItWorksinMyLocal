@@ -82,10 +82,16 @@ if [ "$CLIENT_EXPLICIT" = 1 ] && [ "$CLIENT" != oldxdc ]; then
 fi
 
 # Default (oldxdc) flow ends in the mixed topology, so node 5 needs a modern
-# geth binary too. Build it in a subshell so its CLIENT=geth doesn't clobber
-# the oldxdc-scoped vars (XDC_BIN, BIN_DIR, ...) this script uses below.
+# geth binary too. Build it in a CLEAN-ENV child process, not a subshell: a
+# subshell inherits this script's non-exported variables, and the
+# oldxdc-scoped XDPOS_REPO/XDPOS_DIR set by `source ./lib.sh` above would
+# survive lib.sh's "${VAR:-default}" arms -- so the geth build cloned OLDXDC
+# and ran `make geth` against a Makefile that has no geth target. A fresh
+# process carries only EXPORTED vars (real env overrides like XDPOS_REPO=...
+# still pass through), so lib.sh resolves geth's repo/dir defaults itself.
 echo "Building the modern geth client (for node 5 in the mixed topology) ..."
-( CLIENT=geth; source ./lib.sh; ensure_bins ) || { echo "setup.sh: modern geth build failed" >&2; exit 1; }
+env CLIENT=geth bash -c 'source ./lib.sh && ensure_bins' \
+  || { echo "setup.sh: modern geth build failed" >&2; exit 1; }
 
 [ "$NEW" = 1 ] && bash ./gen-address.sh "$N" --env --roles --chainid "$CHAINID"
 [ -f .env ] || { echo ".env not found -- run: ./setup.sh --new" >&2; exit 1; }
